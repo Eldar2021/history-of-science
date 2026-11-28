@@ -1,0 +1,296 @@
+{
+  "slug": "omar-khayyam-cubics",
+  "year": 1070,
+  "year_end": null,
+  "precision": "circa",
+  "importance": 3,
+  "status": "review",
+  "drafted_by": "ai",
+  "source_locale": "en",
+  "place_precision": "city",
+  "lat": 39.6542,
+  "lng": 66.9597,
+  "image": {
+    "path": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Omar_Khayyam_Algebra.png",
+    "credit": "en:Omar Khayyam (18 May 1048 – 4 December 1131)",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Omar_Khayyam_Algebra.png"
+  },
+  "disciplines": [
+    "mathematics",
+    "astronomy"
+  ],
+  "people": [
+    {
+      "slug": "omar-khayyam",
+      "role": "author",
+      "name": {
+        "en": "Omar Khayyam",
+        "tr": "Ömer Hayyam",
+        "ru": "Омар Хайям",
+        "ky": "Омар Хайям"
+      },
+      "birth_year": 1048,
+      "death_year": 1131
+    },
+    {
+      "slug": "abu-tahir-samarkand",
+      "role": "patron",
+      "name": {
+        "en": "Abu Tahir",
+        "tr": "Ebu Tahir",
+        "ru": "Абу Тахир",
+        "ky": "Абу Тахир"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "al-khwarizmi",
+      "role": "predecessor",
+      "name": {
+        "en": "Al-Khwarizmi",
+        "tr": "El-Harezmi",
+        "ru": "Аль-Хорезми",
+        "ky": "Аль-Хорезми"
+      },
+      "birth_year": 780,
+      "death_year": 850
+    },
+    {
+      "slug": "archimedes",
+      "role": "predecessor",
+      "name": {
+        "en": "Archimedes",
+        "tr": "Arşimet",
+        "ru": "Архимед",
+        "ky": "Архимед"
+      },
+      "birth_year": -287,
+      "death_year": -212
+    },
+    {
+      "slug": "al-mahani",
+      "role": "predecessor",
+      "name": {
+        "en": "Al-Mahani",
+        "tr": "El-Mahani",
+        "ru": "Аль-Махани",
+        "ky": "Аль-Махани"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "al-khazin",
+      "role": "predecessor",
+      "name": {
+        "en": "Al-Khazin",
+        "tr": "El-Hazin",
+        "ru": "Аль-Хазин",
+        "ky": "Аль-Хазин"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "ibn-al-haytham",
+      "role": "predecessor",
+      "name": {
+        "en": "Ibn al-Haytham",
+        "tr": "İbnü'l-Heysem",
+        "ru": "Ибн аль-Хайсам",
+        "ky": "Ибн аль-Хайсам"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "al-biruni",
+      "role": "predecessor",
+      "name": {
+        "en": "Al-Biruni",
+        "tr": "El-Biruni",
+        "ru": "Аль-Бируни",
+        "ky": "Аль-Бируни"
+      },
+      "birth_year": 973,
+      "death_year": 1048
+    },
+    {
+      "slug": "abu-al-jud",
+      "role": "predecessor",
+      "name": {
+        "en": "Abu al-Jud",
+        "tr": "Ebu'l-Cud",
+        "ru": "Абу-ль-Джуд",
+        "ky": "Абу аль-Жуд"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "wang-xiaotong",
+      "role": "predecessor",
+      "name": {
+        "en": "Wang Xiaotong",
+        "tr": "Wang Xiaotong",
+        "ru": "Ван Сяотун",
+        "ky": "Ван Сяотун"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "malik-shah",
+      "role": "patron",
+      "name": {
+        "en": "Malik-Shah",
+        "tr": "Melikşah",
+        "ru": "Малик-шах",
+        "ky": "Малик-шах"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "sharaf-al-din-al-tusi",
+      "role": "successor",
+      "name": {
+        "en": "Sharaf al-Din al-Tusi",
+        "tr": "Şerefeddin et-Tusi",
+        "ru": "Шараф ад-Дин ат-Туси",
+        "ky": "Шараф ад-Дин ат-Туси"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "scipione-del-ferro",
+      "role": "successor",
+      "name": {
+        "en": "Scipione del Ferro",
+        "tr": "Scipione del Ferro",
+        "ru": "Сципион дель Ферро",
+        "ky": "Сципион дель Ферро"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "niccolo-tartaglia",
+      "role": "successor",
+      "name": {
+        "en": "Niccolò Tartaglia",
+        "tr": "Niccolò Tartaglia",
+        "ru": "Никколо Тарталья",
+        "ky": "Никколо Тарталья"
+      },
+      "birth_year": null,
+      "death_year": null
+    },
+    {
+      "slug": "gerolamo-cardano",
+      "role": "successor",
+      "name": {
+        "en": "Gerolamo Cardano",
+        "tr": "Gerolamo Cardano",
+        "ru": "Джероламо Кардано",
+        "ky": "Джероламо Кардано"
+      },
+      "birth_year": 1501,
+      "death_year": 1576
+    },
+    {
+      "slug": "franz-woepcke",
+      "role": "rediscoverer",
+      "name": {
+        "en": "Franz Woepcke",
+        "tr": "Franz Woepcke",
+        "ru": "Франц Вёпке",
+        "ky": "Франц Вёпке"
+      },
+      "birth_year": null,
+      "death_year": null
+    }
+  ],
+  "builds_on": [
+    "al-khwarizmi-algebra",
+    "euclid-elements"
+  ],
+  "sources": [
+    {
+      "title": "Omar Khayyam — Britannica (linked for human review; automated fetch is blocked)",
+      "kind": "encyclopedia",
+      "url": "https://www.britannica.com/biography/Omar-Khayyam-Persian-poet-and-astronomer"
+    },
+    {
+      "title": "J. J. O'Connor and E. F. Robertson, 'Omar Khayyam' — MacTutor History of Mathematics, University of St Andrews",
+      "kind": "encyclopedia",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Khayyam/"
+    },
+    {
+      "title": "Omar Khayyam — Wikipedia",
+      "kind": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Omar_Khayyam"
+    },
+    {
+      "title": "J. J. O'Connor and E. F. Robertson, 'Al-Mahani' — MacTutor History of Mathematics",
+      "kind": "encyclopedia",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Mahani/"
+    },
+    {
+      "title": "Cubic equation (history section) — Wikipedia",
+      "kind": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Cubic_equation"
+    },
+    {
+      "title": "'Omar Khayyam and the Solution of Cubic Equations' — Science and Its Times, via Encyclopedia.com",
+      "kind": "encyclopedia",
+      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/omar-khayyam-and-solution-cubic-equations"
+    },
+    {
+      "title": "Mathematical Treasures: Omar Khayyam's Algebra — MAA Convergence",
+      "kind": "other",
+      "url": "https://old.maa.org/press/periodicals/convergence/mathematical-treasures-omar-khayyam-s-algebra"
+    }
+  ],
+  "research_note": "Drafted 2026-11-28 by the nightly pipeline (rank 100 of 100). YEAR: 1070 circa = arrival in Samarkand and start of the Treatise on Algebra under Abu Tahir (MacTutor, Wikipedia); Wikipedia says most likely completed 1079, Encyclopedia.com dates the Algebra c. 1078; body says 'began around 1070, some think finished around 1079'. SOURCES: MacTutor (Khayyam, Al-Mahani), Wikipedia (Omar Khayyam, Cubic equation), Encyclopedia.com (Science and Its Times); Britannica linked for the human; MAA Convergence page was down (HTTP 521) at drafting, kept as the provenance of the cover manuscript. CONFIRMED: birth 1048 Nishapur (from Bayhaqi's horoscope), fourteen irreducible cubic types (Wikipedia), conic intersections, two positive roots noticed but not three (MacTutor), ruler-and-compass impossibility stated by Khayyam and proved ~750 years later (MacTutor), trig-table interpolation for numbers (MacTutor), 'possibly someone else will come to know it after us' (Wikipedia), al-Mahani quote 'involving cubes, squares and numbers' (MacTutor), Wang Xiaotong numerical cubics (Wikipedia Cubic equation), al-Tusi influenced by Khayyam (Encyclopedia.com), Jalali calendar 1079, Rubaiyat attribution doubts (Wikipedia). IMAGES: cover = Commons 'Omar Khayyam Algebra.png', Public domain read via commons.mjs; Commons dates it '13th century (copy)' and credits the author line to Khayyam himself, which is thin; body calls it only 'a later manuscript copy'. Diagram by Pieter Kuiper, Public domain. REVIEWER SHOULD CHECK: Abu Tahir's exact office (MacTutor 'prominent jurist'; some sources say chief judge); Qarakhanid rule of Samarkand in 1070; Woepcke edition date (1851). FACT-CHECKER (2026-11-28), applied in all four languages: Abu Tahir now 'leading jurist, by some accounts chief judge' (MacTutor 'prominent jurist' vs Wikipedia 'governor and chief judge'); 'pages of bookkeeping' embellishment replaced with the sourced homogeneity point (unit length, every term to the same dimension); 'astronomical tables of angles' -> 'trigonometric tables' (MacTutor); 'led a team of astronomers' -> 'worked with' (MacTutor says he led the observatory, Wikipedia lists him among the astronomers); 'lucky' dropped from why_it_matters; TR form sentence and KY 'ийри сызык' fixed. NOT APPLIED: cover credit kept verbatim from commons.mjs although it names Khayyam rather than the unknown copyist (pipeline rule: use script values verbatim) - reviewer may rewrite it. Al-Quhi, whom Khayyam himself cites as a predecessor (per a PUC-SP article found by the checker), is not named; add if confirmed. Completion year contested (1078/1079 vs MacTutor placing the book before age 25), stated with 'some scholars'. Woepcke 1851 and Wantzel 1837 confirmed but the body keeps 'mid-nineteenth century' / 'nineteenth century'.",
+  "translations": {
+    "en": {
+      "title": "Omar Khayyam solves cubic equations with curves",
+      "summary": "Around 1070 in Samarkand, Omar Khayyam sorted every kind of cubic equation and solved each one by making two curves cross. An arithmetic formula took nearly five more centuries.",
+      "why_it_matters": "Before him, cubic equations were solved one case at a time; he turned them into a complete, classified theory and showed that geometry and algebra could answer each other. He also named the problem he could not solve, the arithmetic formula, and it stayed open until sixteenth-century Italy.",
+      "if_you_were_there": "In Samarkand you could not have written down a single algebraic symbol: every equation was a sentence, and every answer was a line on a drawing.",
+      "place_name": "Samarkand",
+      "body": "### The scene\n\nAround 1070 a young mathematician from Nishapur, in north-eastern Iran, arrived in Samarkand. His name was Omar Khayyam, and he was in his early twenties. The city was then ruled by the Qarakhanids, a Turkic dynasty, and Khayyam found a protector there in Abu Tahir, a leading jurist who, by some accounts, was the city's chief judge. Under his patronage Khayyam wrote the book that made his name in mathematics, the *Treatise on Algebra*. He began it in Samarkand; some scholars think he finished it around 1079, by then working for the Seljuq sultan Malik-Shah in Isfahan.\n\nAlgebra was already two centuries old. In Baghdad, al-Khwarizmi had shown how to solve any problem in which an unknown is multiplied by itself once: the square problems, or quadratics. The next step, an unknown multiplied by itself twice, a cube, kept appearing and kept resisting. Archimedes had asked how to cut a sphere with a flat plane so that the two pieces have a given ratio of volumes. In the ninth century al-Mahani, a Persian mathematician working in Baghdad, turned that problem into an equation \"involving cubes, squares and numbers\", as Khayyam later put it, and could not solve it. Al-Khazin later solved that one case by making two curves meet. Ibn al-Haytham, al-Biruni and Abu al-Jud solved other single cases. Far to the east, in Tang China in the seventh century, Wang Xiaotong had already set out cubic problems and found their numerical answers, with no known link to the Islamic world.\n\n### What happened\n\nKhayyam did not want another clever trick for one case. He wanted the whole map. He listed every form an equation of the third degree can take and sorted them into types. Because mathematicians of his time accepted only positive numbers, forms that look alike today were separate problems for him: \"a cube and some roots equal a number\" and \"a cube equals some roots and a number\" needed different methods. He counted fourteen kinds of cubic that cannot be reduced to a simpler equation.\n\nFor each of the fourteen he gave a construction. He chose two of the curves the Greeks had studied, the conic sections (circles, parabolas and hyperbolas), drawn to sizes fixed by the numbers in the problem, and showed that the point where they cross marks the answer as a length. He wrote it all in words: there were no algebraic symbols yet, and the whole treatise is prose and diagrams.\n\n![The geometric solution of one of Khayyam's cubics: a parabola and a circle cross, and a line dropped from the crossing point marks the unknown length on the horizontal axis](https://upload.wikimedia.org/wikipedia/commons/5/5e/Omar_Kayy%C3%A1m_-_Geometric_solution_to_cubic_equation.svg \"Pieter Kuiper · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Kayyám_-_Geometric_solution_to_cubic_equation.svg\")\n\nIt is like finding a meeting place from two descriptions. One friend says \"somewhere on this road\", another says \"somewhere on that river\": neither is enough alone, but where the road crosses the river, both are true. Each of Khayyam's curves carries part of the problem's conditions, and the crossing point carries all of them. Where the analogy breaks: on a map you can simply read off the crossing, but his answer is a length that still has to be measured from a drawing, so a number only comes out as accurately as the curves are drawn.\n\nHe also noticed that some cubics have two positive answers, because the two curves can cross twice. He did not notice that some have three.\n\n### Why it was hard\n\nPart of the difficulty was the habit of thinking about numbers through geometry. A square was a flat area and a cube was a solid, so adding a cube to a number meant first treating the number as a solid too. To keep every step a statement about real shapes, Khayyam chose a unit length and brought every term of an equation to the same dimension.\n\nThe other part was what he could not do. He stated that these problems cannot be solved with a straight edge and compass alone, the tools of Euclid; that was proved only in the nineteenth century. And he wanted a recipe made of arithmetic, like al-Khwarizmi's for quadratics, but could not find one. When he needed actual numbers, he read them from trigonometric tables and filled in the values between the entries. Of the arithmetic solution he wrote that \"possibly someone else will come to know it after us\".\n\n### What it opened\n\nAbout a century later Sharaf al-Din al-Tusi, who knew Khayyam's work, took the cubic further: he studied when an equation has a positive answer at all, and how to approximate that answer step by step. The arithmetic recipe Khayyam hoped for came in sixteenth-century Italy, where Scipione del Ferro, Niccolò Tartaglia and Gerolamo Cardano found it; Cardano published it in 1545. Whether any of them knew Khayyam's book is not known. Europe read it in print only in the mid-nineteenth century, when Franz Woepcke published the Arabic text with a French translation.\n\n![Two pages of a later manuscript copy of Khayyam's Treatise on Algebra, with a construction drawn in red](https://upload.wikimedia.org/wikipedia/commons/6/6d/Omar_Khayyam_Algebra.png \"en:Omar Khayyam (18 May 1048 – 4 December 1131) · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Khayyam_Algebra.png\")\n\nThe same man worked with a team of astronomers at Isfahan, where in 1079 a reformed solar calendar, the Jalali calendar, came into use; the calendar Iran uses today descends from it. He also wrote a commentary on Euclid that questioned the parallel postulate, one of the roads that later led to non-Euclidean geometry.\n\n> [!NOTE]\n> Outside mathematics, Khayyam is famous for quatrains, the *Rubaiyat*, made popular in English by Edward FitzGerald's free translation of 1859. Which of the many verses circulating under his name he actually wrote is disputed: the earliest attributions appear decades after his death, and some scholars doubt that any can be proved to be his."
+    },
+    "tr": {
+      "title": "Ömer Hayyam kübik denklemleri eğrilerle çözüyor",
+      "summary": "1070 dolaylarında Semerkant'ta Ömer Hayyam kübik denklemlerin bütün türlerini sıraladı ve her birini iki eğriyi kesiştirerek çözdü. Aritmetik formül neredeyse beş yüzyıl daha bekledi.",
+      "why_it_matters": "Ondan önce kübik denklemler tek tek, ayrı durumlar olarak çözülüyordu; o bunları eksiksiz, sınıflandırılmış bir kurama çevirdi ve geometriyle cebirin birbirine cevap verebileceğini gösterdi. Çözemediği problemi, aritmetik formülü de açıkça söyledi; bu soru on altıncı yüzyıl İtalya'sına kadar açık kaldı.",
+      "if_you_were_there": "Semerkant'ta tek bir cebir sembolü yazamazdınız: her denklem bir cümleydi, her cevap bir çizimdeki bir çizgi.",
+      "place_name": "Semerkant",
+      "body": "### Sahne\n\n1070 dolaylarında İran'ın kuzeydoğusundaki Nişabur'dan genç bir matematikçi Semerkant'a geldi. Adı Ömer Hayyam'dı ve yirmili yaşlarının başındaydı. Şehri o sırada Türk hanedanı Karahanlılar yönetiyordu; Hayyam burada bazı kaynaklara göre şehrin baş kadısı olan önde gelen hukukçu Ebu Tahir'in himayesini buldu. Matematikteki ününü getiren kitabı, *Cebir Risalesi*'ni bu himaye altında yazdı. Kitaba Semerkant'ta başladı; bazı araştırmacılar onu 1079 dolaylarında, Selçuklu sultanı Melikşah için İsfahan'da çalışırken bitirdiğini düşünüyor.\n\nCebir o sırada iki yüz yaşındaydı. Bağdat'ta El-Harezmi, bilinmeyenin kendisiyle bir kez çarpıldığı her problemi, yani kare problemlerini (ikinci dereceden denklemleri) çözmeyi göstermişti. Bir sonraki adım, bilinmeyenin kendisiyle iki kez çarpılması, yani küp, sürekli karşılarına çıkıyor ve sürekli direniyordu. Arşimet, bir küreyi düz bir düzlemle nasıl kesmeli ki iki parçanın hacimleri belli bir oranda olsun, diye sormuştu. Dokuzuncu yüzyılda Bağdat'ta çalışan İranlı matematikçi El-Mahani bu problemi, Hayyam'ın sonradan anlattığı gibi \"küpler, kareler ve sayılar içeren\" bir denkleme çevirdi ve çözemedi. Daha sonra El-Hazin bu tek durumu iki eğriyi kesiştirerek çözdü. İbnü'l-Heysem, El-Biruni ve Ebu'l-Cud başka tekil durumları çözdü. Çok daha doğuda, yedinci yüzyılda Tang Çini'nde Wang Xiaotong kübik problemler kurup sayısal cevaplarını bulmuştu; İslam dünyasıyla bilinen bir bağı yoktu.\n\n### Ne oldu\n\nHayyam tek bir durum için yeni bir hüner istemiyordu. Haritanın tamamını istiyordu. Üçüncü dereceden bir denklemin alabileceği bütün biçimleri sıraladı ve türlere ayırdı. Döneminin matematikçileri yalnızca pozitif sayıları kabul ettiği için, bugün birbirine benzeyen biçimler onun için ayrı problemlerdi: \"bir küp ve birkaç kök bir sayıya eşit\" ile \"bir küp, birkaç köke ve bir sayıya eşit\" farklı yöntemler istiyordu. Daha basit bir denkleme indirgenemeyen on dört tür kübik saydı.\n\nOn dördünün her biri için bir çizim yöntemi verdi. Yunanlıların incelediği eğrilerden, konik kesitlerden (çember, parabol, hiperbol) ikisini seçti, boyutlarını problemdeki sayılara göre belirledi ve bu iki eğrinin kesiştiği noktanın cevabı bir uzunluk olarak gösterdiğini kanıtladı. Hepsini sözcüklerle yazdı: henüz cebir sembolleri yoktu, risalenin tamamı düzyazı ve şekillerden oluşur.\n\n![Hayyam'ın kübiklerinden birinin geometrik çözümü: bir parabol ile bir çember kesişir, kesişme noktasından inen çizgi yatay eksende bilinmeyen uzunluğu işaretler](https://upload.wikimedia.org/wikipedia/commons/5/5e/Omar_Kayy%C3%A1m_-_Geometric_solution_to_cubic_equation.svg \"Pieter Kuiper · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Kayyám_-_Geometric_solution_to_cubic_equation.svg\")\n\nBu, iki tariften bir buluşma yeri bulmaya benzer. Bir arkadaş \"bu yolun üstünde bir yerde\" der, öteki \"şu nehrin kıyısında bir yerde\": ikisi tek başına yetmez, ama yolun nehri kestiği yerde ikisi de doğrudur. Hayyam'ın eğrilerinin her biri problemin koşullarının bir kısmını taşır, kesişme noktası ise hepsini. Benzetmenin bozulduğu yer: haritada kesişmeyi doğrudan okursunuz, onun cevabı ise bir çizimden ölçülmesi gereken bir uzunluktur; sayı ancak eğriler ne kadar doğru çizildiyse o kadar doğru çıkar.\n\nBazı kübiklerin iki pozitif cevabı olduğunu da fark etti, çünkü iki eğri iki kez kesişebilir. Bazılarının üç cevabı olduğunu fark etmedi.\n\n### Neden zordu\n\nZorluğun bir kısmı, sayıları geometri üzerinden düşünme alışkanlığıydı. Kare düz bir alan, küp ise bir cisimdi; bir küpe bir sayı eklemek için önce sayıyı da bir cisim gibi düşünmek gerekiyordu. Her adım gerçek şekiller hakkında bir önerme olarak kalsın diye Hayyam bir birim uzunluk seçti ve denklemin her terimini aynı boyuta getirdi.\n\nÖteki kısmı, yapamadığı şeydi. Bu problemlerin yalnızca cetvel ve pergelle, Öklid'in araçlarıyla çözülemeyeceğini söyledi; bu ancak on dokuzuncu yüzyılda kanıtlandı. El-Harezmi'nin kare problemleri için verdiği gibi aritmetikten oluşan bir tarif istedi ama bulamadı. Gerçek sayılara ihtiyaç duyduğunda onları trigonometri tablolarından okudu ve tablo değerlerinin arasını doldurdu. Aritmetik çözüm için \"belki bizden sonra başka biri onu bilir\" diye yazdı.\n\n### Açtığı kapı\n\nYaklaşık bir yüzyıl sonra Hayyam'ın çalışmasını bilen Şerefeddin et-Tusi kübiği daha ileri taşıdı: bir denklemin ne zaman pozitif bir cevabı olduğunu ve bu cevaba adım adım nasıl yaklaşılacağını inceledi. Hayyam'ın umduğu aritmetik tarif on altıncı yüzyıl İtalya'sında geldi: Scipione del Ferro, Niccolò Tartaglia ve Gerolamo Cardano onu buldu, Cardano 1545'te yayımladı. Bunlardan herhangi birinin Hayyam'ın kitabını bilip bilmediği bilinmiyor. Avrupa kitabı ancak on dokuzuncu yüzyılın ortasında, Franz Woepcke Arapça metni Fransızca çevirisiyle birlikte yayımlayınca basılı olarak okudu.\n\n![Hayyam'ın Cebir Risalesi'nin daha sonraki bir elyazması kopyasından iki sayfa; kırmızıyla çizilmiş bir şekil](https://upload.wikimedia.org/wikipedia/commons/6/6d/Omar_Khayyam_Algebra.png \"en:Omar Khayyam (18 May 1048 – 4 December 1131) · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Khayyam_Algebra.png\")\n\nAynı kişi İsfahan'da bir gökbilimci ekibiyle çalıştı; 1079'da orada yenilenmiş bir güneş takvimi, Celali takvimi kullanılmaya başlandı. İran'ın bugün kullandığı takvim ondan gelir. Hayyam ayrıca Öklid üzerine, paralellik postulatını sorgulayan bir şerh yazdı; bu, sonradan Öklid dışı geometriye çıkan yollardan biriydi.\n\n> [!NOTE]\n> Hayyam matematiğin dışında dörtlükleriyle, *Rubailer*'le ünlüdür; İngilizcede Edward FitzGerald'ın 1859'daki serbest çevirisiyle yaygınlaştılar. Onun adıyla dolaşan pek çok dörtlükten hangilerini gerçekten yazdığı tartışmalıdır: en eski atıflar ölümünden onlarca yıl sonra ortaya çıkar ve bazı araştırmacılar hiçbirinin kesin olarak ona ait olduğunun kanıtlanamayacağını düşünür.",
+      "status": "machine"
+    },
+    "ru": {
+      "title": "Омар Хайям решает кубические уравнения с помощью кривых",
+      "summary": "Около 1070 года в Самарканде Омар Хайям перечислил все виды кубических уравнений и решил каждое, пересекая две кривые. Арифметической формулы пришлось ждать ещё почти пять веков.",
+      "why_it_matters": "До него кубические уравнения решались по одному, как отдельные частные случаи; он превратил их в полную, упорядоченную теорию и показал, что геометрия и алгебра могут отвечать друг другу. Он прямо назвал и задачу, которую не смог решить, — арифметическую формулу; она оставалась открытой до Италии XVI века.",
+      "if_you_were_there": "В Самарканде вы не смогли бы записать ни одного алгебраического символа: каждое уравнение было фразой, а каждый ответ — линией на чертеже.",
+      "place_name": "Самарканд",
+      "body": "### Обстановка\n\nОколо 1070 года в Самарканд приехал молодой математик из Нишапура, города на северо-востоке Ирана. Его звали Омар Хайям, ему было немногим больше двадцати. Городом тогда правили Караханиды, тюркская династия, и Хайям нашёл покровителя в Абу Тахире, видном правоведе, который, по некоторым сведениям, был главным судьёй Самарканда. Под этим покровительством он написал книгу, которая принесла ему славу математика, — «Трактат об алгебре». Он начал её в Самарканде; некоторые исследователи считают, что закончил он её около 1079 года, когда уже работал в Исфахане у сельджукского султана Малик-шаха.\n\nАлгебре к тому времени было два века. В Багдаде аль-Хорезми показал, как решать любую задачу, где неизвестное умножается само на себя один раз, — задачи о квадратах, или квадратные уравнения. Следующий шаг — неизвестное, умноженное само на себя дважды, куб — постоянно возникал и постоянно не поддавался. Архимед спрашивал, как рассечь шар плоскостью так, чтобы объёмы двух частей находились в заданном отношении. В IX веке персидский математик аль-Махани, работавший в Багдаде, свёл эту задачу к уравнению, «содержащему кубы, квадраты и числа», как позже писал Хайям, и не смог его решить. Позднее аль-Хазин решил этот единственный случай, заставив пересечься две кривые. Ибн аль-Хайсам, аль-Бируни и Абу-ль-Джуд решили другие отдельные случаи. Далеко на востоке, в Китае эпохи Тан, ещё в VII веке Ван Сяотун ставил кубические задачи и находил их численные ответы; никакой известной связи с исламским миром у него не было.\n\n### Что произошло\n\nХайяму не нужен был ещё один остроумный приём для одного случая. Ему нужна была вся карта. Он перечислил все виды, которые может принять уравнение третьей степени, и разделил их на типы. Математики его времени признавали только положительные числа, поэтому формы, которые сегодня выглядят похожими, для него были разными задачами: «куб и несколько корней равны числу» и «куб равен нескольким корням и числу» требовали разных методов. Он насчитал четырнадцать видов кубических уравнений, которые нельзя свести к более простым.\n\nДля каждого из четырнадцати он дал построение. Он брал две из кривых, изученных греками, — конические сечения (окружность, параболу, гиперболу), — задавал их размеры числами из задачи и доказывал, что точка их пересечения отмечает ответ как длину отрезка. Всё это написано словами: алгебраических символов ещё не было, и весь трактат состоит из прозы и чертежей.\n\n![Геометрическое решение одного из кубических уравнений Хайяма: парабола и окружность пересекаются, а перпендикуляр из точки пересечения отмечает искомую длину на горизонтальной оси](https://upload.wikimedia.org/wikipedia/commons/5/5e/Omar_Kayy%C3%A1m_-_Geometric_solution_to_cubic_equation.svg \"Pieter Kuiper · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Kayyám_-_Geometric_solution_to_cubic_equation.svg\")\n\nЭто похоже на поиск места встречи по двум описаниям. Один друг говорит: «где-то на этой дороге», другой: «где-то у этой реки». Ни одного описания по отдельности не хватает, но там, где дорога пересекает реку, верны оба. Каждая из кривых Хайяма несёт часть условий задачи, а точка пересечения — их все. Где сравнение не работает: на карте пересечение можно просто прочитать, а у Хайяма ответ — это длина, которую ещё нужно измерить на чертеже, поэтому число получается ровно настолько точным, насколько точно начерчены кривые.\n\nОн также заметил, что у некоторых кубических уравнений два положительных ответа, потому что кривые могут пересечься дважды. Того, что у некоторых их три, он не заметил.\n\n### Почему это было трудно\n\nОтчасти трудность была в привычке мыслить числа через геометрию. Квадрат был плоской площадью, куб — телом, и чтобы прибавить к кубу число, нужно было сначала представить и число как тело. Чтобы каждый шаг оставался утверждением о настоящих фигурах, Хайям выбирал единичный отрезок и приводил все члены уравнения к одной размерности.\n\nДругая часть — то, чего он сделать не смог. Он утверждал, что такие задачи нельзя решить одними циркулем и линейкой, инструментами Евклида; это было доказано только в XIX веке. И он хотел получить рецепт из одной арифметики, как у аль-Хорезми для квадратных уравнений, но не нашёл его. Когда ему нужны были настоящие числа, он брал их из тригонометрических таблиц и вычислял значения между табличными строками. Об арифметическом решении он написал: «может быть, кто-то другой, кто придёт после нас, узнает его».\n\n### Что это открыло\n\nПримерно через столетие Шараф ад-Дин ат-Туси, знавший работу Хайяма, продвинулся дальше: он исследовал, когда у уравнения вообще есть положительный ответ и как шаг за шагом к нему приближаться. Арифметический рецепт, на который надеялся Хайям, появился в Италии XVI века: его нашли Сципион дель Ферро, Никколо Тарталья и Джероламо Кардано; Кардано опубликовал его в 1545 году. Знал ли кто-то из них книгу Хайяма, неизвестно. В Европе её смогли прочитать в печатном виде только в середине XIX века, когда Франц Вёпке издал арабский текст с французским переводом.\n\n![Две страницы более поздней рукописной копии «Трактата об алгебре» Хайяма с построением, начерченным красным](https://upload.wikimedia.org/wikipedia/commons/6/6d/Omar_Khayyam_Algebra.png \"en:Omar Khayyam (18 May 1048 – 4 December 1131) · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Khayyam_Algebra.png\")\n\nТот же человек работал с группой астрономов в Исфахане, где в 1079 году вошёл в употребление реформированный солнечный календарь — календарь Джалали; от него происходит календарь, которым Иран пользуется сегодня. Хайям написал и комментарий к Евклиду, в котором ставил под вопрос постулат о параллельных, — это была одна из дорог, позже приведших к неевклидовой геометрии.\n\n> [!NOTE]\n> Вне математики Хайям знаменит четверостишиями — рубаи, которые стали популярны в англоязычном мире благодаря вольному переводу Эдварда Фицджеральда 1859 года. Какие из множества стихов, ходящих под его именем, он действительно написал, — вопрос спорный: самые ранние приписывания появляются через десятилетия после его смерти, и некоторые исследователи сомневаются, что хоть одно можно надёжно считать его собственным.",
+      "status": "machine"
+    },
+    "ky": {
+      "title": "Омар Хайям кубдук теңдемелерди ийри сызыктар менен чечет",
+      "summary": "Болжол менен 1070-жылы Самаркандда Омар Хайям кубдук теңдемелердин бардык түрлөрүн санап, ар бирин эки ийри сызыкты кесиштирүү менен чечкен. Арифметикалык формула дагы беш кылымга жакын күттү.",
+      "why_it_matters": "Андан мурун кубдук теңдемелер бир-бирден, өзүнчө учурлар катары чечилчү; ал аларды толук, иреттелген теорияга айландырып, геометрия менен алгебра бири-бирине жооп бере аларын көрсөткөн. Ал чече албаган маселени, арифметикалык формуланы, да ачык айткан; бул суроо XVI кылымдагы Италияга чейин ачык калган.",
+      "if_you_were_there": "Самаркандда бир да алгебралык белги жаза алмак эмессиз: ар бир теңдеме сүйлөм, ар бир жооп чиймедеги сызык болчу.",
+      "place_name": "Самарканд",
+      "body": "### Көрүнүш\n\nБолжол менен 1070-жылы Ирандын түндүк-чыгышындагы Нишапур шаарынан Самаркандга жаш математик келген. Анын аты Омар Хайям эле, жашы жыйырмадан бир аз ашкан. Ал кезде шаарды түрк династиясы Караханиддер башкарчу. Хайям бул жерде айрым маалыматтар боюнча шаардын башкы казысы болгон белгилүү укук таануучу Абу Тахирдин колдоосуна ээ болгон. Математикадагы атагын алып келген китебин, «Алгебра жөнүндө трактатты», ушул колдоо менен жазган. Китепти Самаркандда баштаган; айрым изилдөөчүлөр аны болжол менен 1079-жылы, Исфаханда селжук султаны Малик-шахка иштеп жүргөндө бүтүргөн деп эсептешет.\n\nАл убакта алгебра эки кылымдык илим болчу. Багдадда аль-Хорезми белгисиз сан өзүнө бир жолу көбөйтүлгөн ар кандай маселени, башкача айтканда квадрат маселелерди чечүүнү көрсөткөн. Кийинки кадам, белгисиз сандын өзүнө эки жолу көбөйтүлүшү, башкача айтканда куб, кайра-кайра чыгып, кайра-кайра чечилбей келген. Архимед шарды тегиздик менен кантип кескенде эки бөлүгүнүн көлөмү берилген катышта болот деп сураган. IX кылымда Багдадда иштеген перс математиги аль-Махани бул маселени, Хайям кийин жазгандай, «кубдарды, квадраттарды жана сандарды камтыган» теңдемеге алып келген, бирок аны чече алган эмес. Кийин аль-Хазин ушул бир учурду эки ийри сызыкты кесиштирүү менен чечкен. Ибн аль-Хайсам, аль-Бируни жана Абу аль-Жуд башка айрым учурларды чечишкен. Алыскы чыгышта, Тан доорундагы Кытайда, VII кылымда эле Ван Сяотун куб маселелерин түзүп, алардын сандык жоопторун тапкан; анын ислам дүйнөсү менен белгилүү байланышы болгон эмес.\n\n### Эмне болду\n\nХайямга бир учур үчүн дагы бир айла керек эмес эле. Ага бүт карта керек болчу. Ал үчүнчү даражадагы теңдеме ала турган бардык түрлөрдү санап чыгып, аларды топторго бөлгөн. Анын доорундагы математиктер оң сандарды гана кабыл алышкандыктан, бүгүн окшош көрүнгөн түрлөр ал үчүн башка-башка маселелер болгон: «куб жана бир нече тамыр санга барабар» менен «куб бир нече тамырга жана санга барабар» ар башка ыкмаларды талап кылган. Ал жөнөкөйрөөк теңдемеге келтирүүгө мүмкүн болбогон кубдук теңдемелердин он төрт түрүн санаган.\n\nОн төрттүн ар бири үчүн ал түзүү ыкмасын берген. Гректер изилдеген ийри сызыктардан, конус кесилиштеринен (айлана, парабола, гипербола) экөөнү тандап, алардын өлчөмүн маселедеги сандар боюнча аныктаган жана экөө кесилишкен чекит жоопту кесиндинин узундугу катары көрсөтөрүн далилдеген. Мунун баарын сөз менен жазган: алгебралык белгилер али жок эле, трактат толугу менен текст жана чиймелерден турат.\n\n![Хайямдын кубдук теңдемелеринин биринин геометриялык чечилиши: парабола менен айлана кесилишет, кесилиш чекитинен түшкөн сызык горизонталдык октогу белгисиз узундукту белгилейт](https://upload.wikimedia.org/wikipedia/commons/5/5e/Omar_Kayy%C3%A1m_-_Geometric_solution_to_cubic_equation.svg \"Pieter Kuiper · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Kayyám_-_Geometric_solution_to_cubic_equation.svg\")\n\nБул жолугушуу жерин эки сүрөттөмө боюнча табууга окшош. Бир дос «ушул жолдун бир жеринде» дейт, экинчиси «тигил дарыянын жээгинде» дейт. Экөөнүн бири гана жетишсиз, бирок жол дарыяны кесип өткөн жерде экөө тең туура. Хайямдын ар бир ийри сызыгы маселенин шарттарынын бир бөлүгүн алып жүрөт, ал эми кесилиш чекити баарын. Салыштыруу бул жерде иштебей калат: картада кесилишти түз эле окуйсуз, ал эми Хайямда жооп чиймеден өлчөнүшү керек болгон узундук, ошондуктан сан ийри сызыктар канчалык так чийилсе, ошончолук так чыгат.\n\nАл ошондой эле айрым кубдук теңдемелердин эки оң жообу бар экенин байкаган, анткени эки ийри сызык эки жолу кесилишиши мүмкүн. Айрымдарынын үч жообу бар экенин байкаган эмес.\n\n### Эмне үчүн оор болду\n\nКыйынчылыктын бир бөлүгү сандар жөнүндө геометрия аркылуу ойлонуу адатында болгон. Квадрат жалпак аянт, куб болсо нерсе катары эсептелген, ошондуктан кубга санды кошуу үчүн адегенде санды да нерсе катары элестетүү керек болчу. Ар бир кадам чыныгы фигуралар жөнүндөгү ой болуп калсын үчүн Хайям бирдик узундукту тандап, теңдеменин ар бир мүчөсүн бир өлчөмгө келтирген.\n\nЭкинчи бөлүгү анын жасай албаган нерсеси болгон. Ал мындай маселелерди Евклиддин куралдары болгон сызгыч жана циркуль менен гана чечүүгө болбойт деп айткан; бул XIX кылымда гана далилденген. Ал аль-Хорезминин квадрат маселелер үчүн бергениндей, арифметикадан гана турган жол тапкысы келген, бирок таба алган эмес. Чыныгы сандар керек болгондо, ал аларды тригонометриялык таблицалардан алып, таблицадагы маанилердин ортосун толуктап эсептеген. Арифметикалык чечим жөнүндө ал: «балким, бизден кийин башка бирөө аны билип калар», — деп жазган.\n\n### Эмнеге жол ачты\n\nБолжол менен бир кылымдан кийин Хайямдын эмгегин билген Шараф ад-Дин ат-Туси кубдук теңдемени андан ары изилдеген: теңдеменин качан оң жообу болорун жана ага кадам-кадам менен кантип жакындоону караган. Хайям үмүт кылган арифметикалык жол XVI кылымда Италияда табылган: аны Сципион дель Ферро, Никколо Тарталья жана Джероламо Кардано табышкан, ал эми Кардано 1545-жылы жарыялаган. Алардын кимдир бирөө Хайямдын китебин билген-билбегени белгисиз. Европа бул китепти басылып чыккан түрүндө XIX кылымдын ортосунда гана, Франц Вёпке араб текстин француз котормосу менен жарыялаганда окуй алган.\n\n![Хайямдын «Алгебра жөнүндө трактатынын» кийинки кол жазма көчүрмөсүнөн эки барак; кызыл сыя менен чийилген түзүү](https://upload.wikimedia.org/wikipedia/commons/6/6d/Omar_Khayyam_Algebra.png \"en:Omar Khayyam (18 May 1048 – 4 December 1131) · Public domain · https://commons.wikimedia.org/wiki/File:Omar_Khayyam_Algebra.png\")\n\nУшул эле адам Исфаханда астрономдор тобу менен иштеген, ошол жерде 1079-жылы оңдолгон күн календары, Жалали календары колдонула баштаган; Иран бүгүн колдонгон календарь андан келип чыккан. Хайям Евклид боюнча параллелдик постулатына шек келтирген түшүндүрмө да жазган; бул кийин евклиддик эмес геометрияга алып барган жолдордун бири болгон.\n\n> [!NOTE]\n> Математикадан тышкары Хайям төрт саптуу ырлары, рубаилери менен белгилүү; англис тилинде алар Эдвард Фицджеральддын 1859-жылкы эркин котормосу аркылуу кеңири тараган. Анын аты менен жүргөн көп ырлардын кайсынысын ал чындап жазганы талаштуу: эң алгачкы таандык кылуулар ал өлгөндөн ондогон жылдар өткөндөн кийин пайда болот, айрым изилдөөчүлөр алардын бирөөсү да ага таандык экенин так далилдөөгө болбойт деп эсептешет.",
+      "status": "machine"
+    }
+  }
+}
