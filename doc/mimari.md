@@ -78,6 +78,15 @@ ve runner'da IPv6 yok), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 `CONTENT_PIPELINE_ENABLED=0`; iş akışı çalışır, hiçbir şey yazmadan çıkar. İnceleme kuyruğunda 10 olay
 birikirse hat kendiliğinden durur (ADR-014).
 
+### Kırgızca yeniden yazım (ADR-040)
+
+`ky-rewrite.yml` (18:00 UTC) → `ky-run.sh`: `ky-queue.mjs next` sıradaki 10 olayı verir, her biri için
+`ky-queue.mjs source` canlı metni okur, `prompts/ky.md` ayrı bir `claude -p` oturumunda yazar,
+`ky-file.mjs render` doğrulayıp `backend/content/ky/<slug>.md` üretir. İş akışı `pipeline/ky-<tarih>-<n>`
+dalına itip PR açar. Merge → `ky-apply.yml` → `ky-file.mjs sql` → `psql` (yalnızca `status='machine'`
+satırları güncellenir). Elle: `ky-queue.mjs status`; yerelde gerçek metinle denemek için
+`ky-run.sh --from-draft <slug>` (veritabanına yazmaz). Aynı `CONTENT_PIPELINE_ENABLED` ile durur.
+
 ## Veri modeli
 
 Gerçek kaynak `backend/supabase/migrations/`. Her varlığın dilden bağımsız bir tablosu ve bir

@@ -1,0 +1,118 @@
+name: Kyrgyz rewrite
+
+# Every night, rewrite the Kyrgyz text of the next ten published events (ADR-040) and open a pull request
+# with them. Nothing here touches the database: the text reaches the site when the user merges the pull
+# request, which runs ky-apply.yml. Closing a pull request without merging hands its events back.
+#
+# Same subscription and model pin as the content pipeline (ADR-039): CLAUDE_CODE_OAUTH_TOKEN, no API key.
+on:
+  schedule:
+    # 18:00 UTC = 00:00 in Bishkek, two hours after the content pipeline so the two never share a slot.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many events"
+        default: "10"
+      slugs:
+        description: "Exactly these slugs, space-separated (empty = the queue)"
+        default: ""
+
+concurrency:
+  group: ky-rewrite
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  rewrite:
+    name: rewrite the next events in Kyrgyz
+    runs-on: ubuntu-latest
+    # Ten sessions of up to 30 minutes each, with room to spare.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The queue reads the pipeline/ky-* branches to skip events already waiting in a pull request.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the secrets are set
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          missing=""
+          [ -z "$TOKEN" ] && missing="$missing CLAUDE_CODE_OAUTH_TOKEN"
+          [ -z "$SUPABASE_URL" ] && missing="$missing SUPABASE_URL"
+          [ -z "$SERVICE_KEY" ] && missing="$missing SUPABASE_SERVICE_ROLE_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing secrets:$missing — see doc/mimari.md"
+            exit 1
+          fi
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Rewrite
+        id: run
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          CONTENT_PIPELINE_ENABLED: ${{ vars.CONTENT_PIPELINE_ENABLED || '1' }}
+          PIPELINE_MODEL: ${{ vars.PIPELINE_MODEL || 'claude-opus-5-5' }}
+          KY_BATCH_SIZE: ${{ inputs.count || '10' }}
+          KY_REPORT_FILE: ${{ runner.temp }}/ky-report.md
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          # shellcheck disable=SC2086
+          bash backend/scripts/pipeline/ky-run.sh $SLUGS
+
+      - name: Open the pull request
+        if: ${{ always() && steps.run.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPORT: ${{ runner.temp }}/ky-report.md
+        run: |
+          notify() { bash backend/scripts/pipeline/notify.sh "$1"; }
+          # --untracked-files=all: on the first night the whole directory is new, and plain porcelain would
+          # list it as one line.
+          FILES="$(git status --porcelain --untracked-files=all backend/content/ky | awk '{print $2}')"
+          if [ -z "$FILES" ]; then
+            notify "ℹ️ Uchkun Kırgızca: bu gece yazılan olay yok.
+          $(cat "$REPORT" 2>/dev/null | head -c 1500)"
+            exit 0
+          fi
+          N="$(printf '%s\n' "$FILES" | grep -c .)"
+          BRANCH="pipeline/ky-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          git config user.name "uchkun-pipeline"
+          git config user.email "noreply@github.com"
+          git checkout -b "$BRANCH"
+          git add backend/content/ky
+          git commit -m "content(ky): rewrite $N events in Kyrgyz"
+          git push -u origin "$BRANCH"
+
+          BODY="$(printf '%s\n\n%s\n' \
+            "Kırgızca metinler baştan yazıldı (ADR-040). **Merge** = canlıya yazılır (ky-apply). Beğenmediğin olayın dosyasını sil; hepsini reddetmek için PR'ı kapat, olaylar kuyruğa döner." \
+            "$(cat "$REPORT")")"
+          # Creating a pull request needs "Allow GitHub Actions to create and approve pull requests" in the
+          # repository settings. Without it the branch is still pushed and the message carries the link.
+          if URL="$(gh pr create --base main --head "$BRANCH" \
+                --title "content(ky): rewrite $N events in Kyrgyz" --body "$BODY")"; then
+            notify "📖 Uchkun Kırgızca: $N olay okunmaya hazır.
+          $URL"
+          else
+            URL="https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+            notify "📖 Uchkun Kırgızca: $N olay yazıldı ama PR açılamadı (Actions'ın PR açma izni kapalı). PR'ı buradan aç:
+          $URL"
+          fi
