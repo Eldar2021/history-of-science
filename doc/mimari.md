@@ -11,7 +11,7 @@
 | i18n                  | next-intl 4                                 | `/tr`, `/ky` ön ekli rotalar                       |
 | Veri + Auth + Storage | Supabase (Postgres)                         | Ücretsiz katman, RLS, Flutter SDK'sı var           |
 | Sorgu                 | Supabase JS client + Postgres fonksiyonları | Çeviri birleştirmeyi SQL çözer                     |
-| Çeviri / içerik hattı | Claude Code (abonelik, ADR-039)             | `backend/scripts/pipeline/`, gece 22:00 Bişkek     |
+| Çeviri / içerik hattı | Claude Code (abonelik, ADR-039)             | `backend/scripts/pipeline/`; ky gece 00:00 Bişkek  |
 | Hosting               | Vercel (web) + Supabase (veri)              | `main` push = deploy                               |
 
 **Ayrı backend yok** (ADR-002). İş mantığı Postgres fonksiyonlarında ve `backend/scripts` içinde;
@@ -62,8 +62,8 @@ backend/
 | `notify.sh`      | Telegram'a haber; sır yoksa ekrana basar                                                                                                                                                                   |
 
 Model workflow'da sabit: `PIPELINE_MODEL` (varsayılan `claude-opus-5-5`, aynı adlı repo değişkeni
-ezer). GitHub zamanlanmış koşuyu geciktiriyor: 16:00 UTC'ye kurulu koşular gerçekte 18:00-20:30 UTC
-arasında başlıyor. Yükleyici `builds_on` hedefini iki kuyrukta ya da `drafts/`'ta bulamazsa reddeder
+ezer). Liste bittiği için (2026-11-28) olay yazımının gece zamanlaması yok, yalnızca elle tetiklenir.
+GitHub zamanlanmış koşuları geciktiriyor: 16:00 UTC'ye kurulu koşular 18:00-20:30 UTC'de başlıyordu. Yükleyici `builds_on` hedefini iki kuyrukta ya da `drafts/`'ta bulamazsa reddeder
 (yazım hatası, bekleyen bağlantı değil).
 
 Kimlik: ortam değişkenleri → `backend/.env.pipeline` (bulut, gitignore'da) → `web/.env.local` (yerel).
@@ -77,6 +77,15 @@ ve runner'da IPv6 yok), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 **Durdurma**: bir gecelik → koşuyu Actions'tan iptal et. Süresiz → Actions **Variables** sekmesinde
 `CONTENT_PIPELINE_ENABLED=0`; iş akışı çalışır, hiçbir şey yazmadan çıkar. İnceleme kuyruğunda 10 olay
 birikirse hat kendiliğinden durur (ADR-014).
+
+### Kırgızca yeniden yazım (ADR-040)
+
+`ky-rewrite.yml` (18:00 UTC) → `ky-run.sh`: `ky-queue.mjs next` sıradaki 10 olayı verir, her biri için
+`ky-queue.mjs source` canlı metni okur, `prompts/ky.md` ayrı bir `claude -p` oturumunda yazar,
+`ky-file.mjs render` doğrulayıp `backend/content/ky/<slug>.md` üretir. İş akışı `pipeline/ky-<tarih>-<n>`
+dalına itip PR açar. Merge → `ky-apply.yml` → `ky-file.mjs sql` → `psql` (yalnızca `status='machine'`
+satırları güncellenir). Elle: `ky-queue.mjs status`; yerelde gerçek metinle denemek için
+`ky-run.sh --from-draft <slug>` (veritabanına yazmaz). Aynı `CONTENT_PIPELINE_ENABLED` ile durur.
 
 ## Veri modeli
 
@@ -182,7 +191,7 @@ TELEGRAM_BOT_TOKEN= / TELEGRAM_CHAT_ID= / CONTENT_PIPELINE_ENABLED=   # hat; hi�
 | -------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | CI             | `.github/workflows/ci.yml`                                                          | Her PR: `npm run check` + yerel Supabase'li Playwright                          |
 | Yedek          | `.github/workflows/backup.yml`, `scripts/backup.sh`                                 | Gece 02:00 UTC, 90 gün artefakt; `SUPABASE_DB_URL` sırrı                        |
-| İçerik hattı   | `.github/workflows/content-pipeline.yml`, `scripts/pipeline/`                       | 16:00 UTC (Bişkek 22:00) + elle tetikleme; sırlar ve durdurma aşağıda           |
+| İçerik hattı   | `.github/workflows/content-pipeline.yml`, `ky-rewrite.yml`, `ky-apply.yml`          | olay yazımı elle; Kırgızca 18:00 UTC + merge'de; sırlar ve durdurma aşağıda     |
 | Hata sayfası   | `app/[locale]/error.tsx`, `app/global-error.tsx`                                    | İlki dört dilde, ikincisi son çare İngilizce                                    |
 | Keşif          | `app/sitemap.ts`, `app/robots.ts`, `lib/site.ts`                                    | Dil başına ana sayfa + yayınlanmış olaylar, `hreflang` + `x-default`, canonical |
 | Paylaşım       | `app/[locale]/opengraph-image.tsx` (+ olay için)                                    | `next/og`, Literata (OFL) `web/assets`'ten, 1200×630                            |

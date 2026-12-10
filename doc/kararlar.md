@@ -188,12 +188,40 @@ ilk bakılacak yer burası; açık palet `git log`'da, geri getirmek bir commit.
 - **Sonuçlar**: `ANTHROPIC_API_KEY` hiçbir ortamda gerekmiyor. Gece koşusu 16:00 UTC (Bişkek 22:00) +
   elle tetikleme; taslak JSON'u `main`'e doğrudan `content(draft):` diye yazar — kod dosyasına
   dokunmadığı için PR'dan geçmez. Kotayı Max planı taşır: gecede bir olay, koşu başına bir oturum.
+  (2026-12-10: liste bitti, gece zamanlaması kaldırıldı; hat elle çalışır. Gece işi artık ADR-040.)
   Sırlar, kimlik sırası ve durdurma `mimari.md`'nin "İçerik hattı" bölümünde.
 - **İlk koşuda öğrenilen**: CI'da `claude -p` prompt'u argüman olarak verilince model görevi almamış gibi
   davrandı (aynı çağrı bu makinede çalışıyordu). Prompt stdin'e alındı, talimat "bu mesaj görevin"
   diye açılıyor ve koşu prompt'un kaç bayt verildiğini loga basıyor. Üçü birlikte gitti, hangisinin
   çözdüğü ayırt edilmedi. Ayrıca hat kendi raporuna güvenmez: koşu sonunda olayın veritabanında
   gerçekten `review` olduğu sorgulanır — boş dönen ilk koşuyu yakalayan buydu.
+
+## ADR-040: Kırgızca metinler ayrı bir gece hattıyla baştan yazılır, PR ile canlıya çıkar
+
+**2026-12-10 · Kabul**
+
+- **Bağlam**: 100 olay yayında. Kullanıcı Kırgızcayı okumaya başladı ve okuyamadı: metin, uzun bir
+  oturumun dördüncü dili olarak İngilizceden cümle cümle aktarılmış; Kırgız cümle düzeni yok, sıfat-fiil
+  zincirleri ve Rusça kalıplar var. Başlıklar olaydan olaya değişiyor (aynı bölüm için 4-5 farklı başlık).
+  Yükleyici (`load.sh`) yayındaki olaya kasten dokunmuyor, yani mevcut yol düzeltemez.
+- **Karar**: Ayrı bir hat, `ky-rewrite.yml` (gece 00:00 Bişkek). Her gece sıradaki **10** yayındaki
+  olayın Kırgızcası **olay başına ayrı bir `claude -p` oturumunda**, `claude-opus-5-5` ile, canlı
+  veritabanındaki İngilizceden (Rusça ve Türkçe yanında) **sıfırdan** yazılır. Prompt (`prompts/ky.md`)
+  çeviri değil yeniden anlatım ister ve bir editör turu içerir. Çıktı `backend/content/ky/<slug>.md`;
+  `ky-file.mjs` yapıyı (figür, kutu, özet uzunluğu, alfabe) doğrular. Hat bir **PR** açar; kullanıcı
+  merge edince `ky-apply.yml` yalnızca o push'ta değişen dosyaları yazar. Rozet `machine` kalır;
+  `human`/`reviewed` işaretli bir Kırgızca çeviri hiç ezilmez.
+- **Gerekçe**: Yayındaki metne yazan her şey insan eylemine bağlı olmalı (ADR-014): merge o eylemdir.
+  Markdown dosyası GitHub'da sayfadaki gibi okunur, beğenilmeyen olay dosyası PR'dan silinir. Olay başına
+  ayrı oturum: on uzun metni tek bağlamda yazdırmak sonrakileri kötüleştirir ve takılan tek bir oturum
+  bütün geceyi yer (2026-09-18).
+- **Sonuçlar**: Kuyruk = yayında olup `main`'de `ky/` dosyası olmayan ve açık bir `pipeline/ky-*` PR'ında
+  beklemeyen olaylar, `top100.json` sırasıyla; imleç dosyası yok. PR'ı merge etmeden kapatmak olayları
+  kuyruğa geri verir. 30 olay PR'larda beklerse hat durur. Actions'ın PR açabilmesi için depo ayarında
+  "Allow GitHub Actions to create and approve pull requests" açık olmalı; kapalıysa dal yine itilir ve
+  Telegram PR açma bağlantısını getirir. `GITHUB_TOKEN` ile açılan PR'da CI koşmaz; PR yalnızca içerik
+  dosyası içerir. Claude'un Kırgızcası Türkçe ve Rusçasından zayıf kalır: bu, Kırgızca okuyucu (S13)
+  ihtiyacını kaldırmaz.
 
 ---
 

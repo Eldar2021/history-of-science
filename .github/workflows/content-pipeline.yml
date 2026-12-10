@@ -1,15 +1,14 @@
 name: Content pipeline
 
-# The nightly content run (ADR-036, ADR-039). It writes one event into the cloud database as
+# The content run (ADR-036, ADR-039). It writes one event into the cloud database as
 # status='review' and tells the user on Telegram. Publishing stays a human act (ADR-014).
+# Manual only since 2026-12-10: the top-100 list is finished, and a nightly run only reported that.
+# Extending the list (extension-queue.json) is the user's decision; put the schedule back then.
 #
 # The model is Claude Code on the **subscription**, not the metered API: the secret is
 # CLAUDE_CODE_OAUTH_TOKEN, printed by `claude setup-token` on a machine that is already logged in.
 # ANTHROPIC_API_KEY is deliberately absent — see doc/mimari.md, "İçerik hattı".
 on:
-  schedule:
-    # 16:00 UTC = 22:00 in Bishkek. Kyrgyzstan does not change its clock, so this needs no adjustment.
-    - cron: "0 16 * * *"
   workflow_dispatch:
     inputs:
       check_only:

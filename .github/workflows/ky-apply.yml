@@ -1,0 +1,84 @@
+name: Kyrgyz apply
+
+# Write merged Kyrgyz rewrites into the database (ADR-040). It runs on a push to main that touches
+# backend/content/ky, which in practice is the user merging a ky-rewrite pull request: the human act that
+# ADR-014 asks for before text reaches readers. Only the files changed by that push are written, so a
+# later fix made in /admin is not overwritten by an old file.
+#
+# The SQL never overwrites a Kyrgyz translation already marked 'human' or 'reviewed', and it keeps the
+# 'machine' badge: a model wrote this text, however good it reads.
+on:
+  push:
+    branches: [main]
+    paths: ["backend/content/ky/**.md"]
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slugs to (re)write, space-separated"
+        required: true
+
+concurrency:
+  group: ky-apply
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Which files
+        id: files
+        env:
+          BEFORE: ${{ github.event.before }}
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          if [ -n "$SLUGS" ]; then
+            FILES="$(for s in $SLUGS; do echo "backend/content/ky/$s.md"; done)"
+          else
+            FILES="$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'backend/content/ky/*.md')"
+          fi
+          echo "$FILES"
+          {
+            echo "list<<EOF"
+            echo "$FILES"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Write to the database
+        if: ${{ steps.files.outputs.list != '' }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          FILES: ${{ steps.files.outputs.list }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Missing secret SUPABASE_DB_URL — see doc/mimari.md"
+            exit 1
+          fi
+          # shellcheck disable=SC2086
+          node backend/scripts/pipeline/ky-file.mjs sql $FILES | psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -q
+
+      - name: Tell the user
+        if: ${{ always() && steps.files.outputs.list != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FILES: ${{ steps.files.outputs.list }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          N="$(printf '%s\n' "$FILES" | grep -c .)"
+          if [ "$OUTCOME" = "success" ]; then
+            # Direct SQL skips the app's cache; pages fall back to fresh data within 300 seconds.
+            bash backend/scripts/pipeline/notify.sh "✅ Uchkun Kırgızca: $N olay canlıya yazıldı (sayfalar 5 dakika içinde yenilenir)."
+          else
+            bash backend/scripts/pipeline/notify.sh "⚠️ Uchkun Kırgızca: $N olay veritabanına yazılamadı. Actions kaydına bak."
+          fi

@@ -4,8 +4,7 @@ Sıralı fazlar; sıra bağlayıcı, süre değil. Darboğaz kod değil, karar v
 
 | Faz    | Tema                        | Sonunda elimizde ne var                                                         |
 | ------ | --------------------------- | ------------------------------------------------------------------------------- |
-| **M1** | Temel                       | Küre + şerit, admin ekliyor sitede görünüyor, **50 olay**. 2026-09-24: 37.       |
-| **Q**  | Doğruluk (şimdi, M1 ile)    | Hattın yazdığı her somut iddia kaynaklı; yayındakiler denetlenmiş; düzeltmeler açık. |
+| **Q**  | Doğruluk (şimdi)            | Hattın yazdığı her somut iddia kaynaklı; yayındakiler denetlenmiş; düzeltmeler açık. |
 | **B**  | Otomasyon ve dil (kalan)    | Görsel yükleme; Kırgızca okuyucu.                                               |
 | **C**  | Keşif, SEO, beta            | Çağ/disiplin sayfaları, arama, `about`, alan adı, 10 kişilik İngilizce beta (M2). |
 | **D**  | Derinlik ve lansman         | Kişiler, zincir görünümü, Keşfet kanvası, v1.0 (M3).                            |
@@ -27,12 +26,6 @@ Bunlar hata, özellik değil; plan onayı beklemeden düzeltilir (CLAUDE.md). S�
       `NextIntlClientProvider` bütün mesajları alıyor (ky'de ~9 KB `admin`). Yalnızca açık ad alanları.
 - [ ] Gövdedeki `##` başlıklar tam sayfada `h1`'in altında `h3` oluyor (`Markdown.tsx:59`), `h2` atlanıyor.
 
-## M1 — kalan tek madde
-
-- [ ] **En az 50 yayınlanmış olay.** Gecede bir olay; 2026-09-24'te 37/100, hepsi dört dilde.
-      Bu hızla 50'ye ~2 hafta. Ama önce Faz Q'nun ilk iki maddesi: aynı hızla hatalı olay basmanın
-      anlamı yok.
-
 ## Faz Q — doğruluk
 
 **Neden şimdi**: yayındaki üç olayın bağımsız kontrolünde ~750 kelimede bir somut hata çıktı
@@ -49,7 +42,7 @@ araştırma değil, **yazarken süsleme**; ve bu önlenebilir.
       yazarın bağlamını görmez, yalnızca taslağı ve iddia defterini. Yazan ve denetleyen aynı zihin
       olduğunda aynı körlüğü paylaşır — bugünkü fact-checker adımı yazarın oturumunda çalışıyor. Rapor
       taslağa `verification` alanı olarak girer; dört dile aynı düzeltme uygulanır.
-- [ ] **Q3 Yayındaki 37 olayın denetimi.** Her olaya Q2'deki doğrulayıcı; bulgular
+- [ ] **Q3 Yayındaki 98 olayın denetimi.** Her olaya Q2'deki doğrulayıcı; bulgular
       `backend/content/audit/<slug>.md`. Düzeltme yolu: olayı admin'den `review`'a çek → hat taslağı
       düzeltip yükler → sen yeniden yayınlarsın (yükleyici yayınlanmışa dokunamaz, bu doğru). İlk yedi
       hata elimizde: Uluğ Bey, Haber-Bosch, Rutherford.
@@ -58,11 +51,12 @@ araştırma değil, **yazarken süsleme**; ve bu önlenebilir.
       insanı değilsin; onayın anlamlı olması için neye bakacağını ekran söylemeli.
 - [ ] **Q5 Düzeltmeler sayfası.** Yayından sonra düzeltilen her hata herkese açık listelenir
       (`/corrections`, dört dil). 4. ilke; ayrıca bir okuyucunun hata bildirmesini ödüllendirir.
-- [ ] **Q6 Kırgızca.** 21 `check` terimi ve bir Kırgızca okuyucu (S13 öne çekildi). Denetimde
+- [ ] **Q6 Kırgızca.** Metinler gece hattıyla baştan yazılıyor (ADR-040, gecede 10, PR ile).
+      Kalan: 21 `check` terimi ve bir Kırgızca okuyucu (S13 öne çekildi). Denetimde
       Kırgızca gövdelerde yazım hatası da çıktı ("Тихо Браненин"). Hiçbir çeviri `reviewed` değil.
 
 **Ölçü**: Q1+Q2'den sonra yazılan 5 olayı Q3'teki gibi bağımsız denetle. Hedef: 2.000 kelimede birden az
-somut hata. Tutmazsa hat gecede bir yerine iki gecede bir koşar ve kalan süre doğrulamaya gider.
+somut hata. Liste bittiği için bu ölçü ancak liste uzatılırsa (`extension-queue.json`) koşar.
 
 ## Faz B — kalan
 

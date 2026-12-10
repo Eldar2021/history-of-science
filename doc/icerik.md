@@ -124,10 +124,9 @@ yine yayınlanır: disiplin renginde, yılın büyük yazıldığı üretilmiş 
 
 ## Üretim temposu
 
-İçerik 2026-09-06'da sıfırlandı ve yeniden toplanıyor (ADR-036). Gece hattı Bişkek saatiyle 22:00'de
-listeden bir olay alır, araştırır, dört dilde yazar ve `status='review'` olarak veritabanına koyar;
-Telegram sana haber verir. Elle de çalıştırılabilir (`backend/scripts/pipeline/run.sh` ya da bir
-oturumda `/com_pipeline`), günde kaç kez istersen. Yayın kararı senindir. Hattın talimatı
+100 olaylık liste 2026-11-28'de bitti; gece zamanlaması kaldırıldı. Hat artık yalnızca elle çalışır
+(Actions'ta "Content pipeline" → Run workflow, `backend/scripts/pipeline/run.sh` ya da bir oturumda
+`/com_pipeline`): listeden bir olay alır, araştırır, dört dilde yazar ve `status='review'` koyar. Yayın kararı senindir. Hattın talimatı
 `backend/scripts/pipeline/prompts/run.md`: bu dokümanın kuralları orada uygulanıyor, ikisi birlikte
 değişir. On olay incelemede beklerken hat kendiliğinden durur (ADR-014).
 
@@ -137,7 +136,7 @@ değişir. On olay incelemede beklerken hat kendiliğinden durur (ADR-014).
 
 Liste artık bu dokümanda değil, **`backend/content/top100.json`** içinde: hat onu okuyor, iki kopya
 tutmuyoruz. Sıradaki olay "listede karşılığı henüz veritabanında olmayan en düşük `rank`" diye
-bulunur — imleç dosyası yok, o yüzden gece koşusu ile elle koşu birbirini ezmez.
+bulunur — imleç dosyası yok, o yüzden iki koşu birbirini ezmez.
 
 - **`rank`** = üretim sırası. **`importance`** = olayın zaman şeridindeki ağırlığı. Aynı şey değiller.
 - Sıra önem sırasıdır, ama her önem katmanı çağlara yayılır: ilk 9 olay 8 çağın hepsine dokunur,
