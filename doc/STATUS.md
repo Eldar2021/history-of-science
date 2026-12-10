@@ -5,37 +5,32 @@
 
 ## Şu an
 
-- **Faz**: M1 (50 olay) + **Faz Q (doğruluk)**. Teknik taraf bitti; darboğaz artık hız değil doğruluk.
-- **İçerik**: 2026-09-24'te **37/100 yayında**, hepsi dört dilde, hepsi önem 5. 85 görsel, 69 kutu,
-  0 video, 48 `builds_on` bağlantısı. EN gövdeler 965-2709 kelime. Çevirilerin hiçbiri `reviewed` değil.
-- **Doğruluk**: yayındaki üç olayın bağımsız denetimi ~750 kelimede bir somut hata buldu (riskler.md R2).
-  Plan `yol-haritasi.md` Faz Q.
-- **Üretim kuyruğu**: `backend/content/top100.json`, sıradaki rank 38 (Mendeleyev). Yükleyici
-  `backend/scripts/draft-to-sql.mjs`, sözleşme doğrulaması içinde.
+- **Faz**: M1 bitti (100 olay yazıldı, 2026-12-10'da canlı sitemap'te **98 yayında**; kalan 2 muhtemelen
+  incelemede). Şimdi **Faz Q (doğruluk)** ve **Kırgızcanın baştan yazımı**.
+- **Kırgızca hat** (ADR-040, PR #23): gecede 10 yayındaki olay, olay başına bir `claude -p` oturumu
+  (Opus 5.5), çıktı `backend/content/ky/<slug>.md` → PR → merge = canlı. ~10 gecede 98 olay.
+- **Olay yazma hattı** (ADR-039): 100'lük liste 2026-11-28'de bitti; gece zamanlaması kaldırıldı, yalnızca
+  elle. Uzatma (`extension-queue.json`) kullanıcının kararı.
 - **Bulut**: Supabase **uchkun** `hsllmvouqayaccubodcl`, migration 0001-0004. Vercel prod, `main`
   push = deploy. Bulut admin `eldiiaralmazbekov@gmail.com`; şifre `backend/scripts/cloud-admin-password.sh
   <email>`. Yerel admin `admin@uchkun.local` / `uchkun-local-admin` (`create-admin.mjs`).
 - **Yerel**: `colima start` → `cd backend && supabase start` → `cd web && npm run dev`.
-- **Hat çalışıyor** (ADR-039): `backend/scripts/pipeline/`, **API anahtarı değil Claude Code
-  aboneliği**. 18 günde 1 düşen koşu (09-18: arka plan ajanı 600 sn'de bitmedi; `run.md` artık
-  fact-checker'ı ön planda koşturuyor). Sırlar ve durdurma `mimari.md`'de.
 
 ## Açık işler
 
-1. **Sitede kırık olanlar** (`yol-haritasi.md` "Şimdi"): önce 15 MB'lık Commons görselleri, sonra
-   bağlantılı yıllarda kaybolan "yaklaşık" (migration ister). Bir sonraki iş.
-2. **Faz Q1 + Q2**: iddia defteri ve bağımsız doğrulayıcı.
-3. **Faz Q3**: yayındaki 37 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
+1. **Kırgızca hat**: PR #23 merge, ilk gece PR'ını oku; gerekirse `prompts/ky.md` ayarı.
+2. **Sitede kırık olanlar** (`yol-haritasi.md` "Şimdi"): önce 15 MB'lık Commons görselleri, sonra
+   bağlantılı yıllarda kaybolan "yaklaşık" (migration ister).
+3. **Faz Q3**: yayındaki 98 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
+   Q1/Q2 (iddia defteri, bağımsız doğrulayıcı) yalnızca liste uzatılırsa gerekir; Q3'ün doğrulayıcısı Q2.
 
 ## Kullanıcıdan bekleyen
 
-1. **Üç olaydaki yedi hatayı düzelt ya da Q3'ü bekle.** Bulgular kaynaklarıyla
-   `backend/content/audit/` altında (Uluğ Bey, Haber-Bosch, Rutherford).
-2. **Q1/Q2 gelene kadar yeni olayları nasıl yayınlayacağın**: benim önerim araştırma notundaki
-   "kontrol et" maddelerini okumadan yayınlamamak.
+1. **PR #23'ü merge et** ve GitHub → Settings → Actions → General → "Allow GitHub Actions to create and
+   approve pull requests" aç (kapalıysa Telegram PR açma bağlantısı getirir).
+2. **Üç olaydaki yedi hatayı düzelt ya da Q3'ü bekle.** Bulgular `backend/content/audit/` altında.
 3. **Kırgızca sözlükte 21 giriş `"confidence": "check"`** ve bir Kırgızca okuyucu (S13).
-4. Canlıda şifre sıfırlama hiç denenmedi. Gerçek e-posta yollar ve bulut admin şifresini değiştirir,
-   o yüzden sende; yerelde uçtan uca çalıştığı görüldü.
+4. Canlıda şifre sıfırlama hiç denenmedi (gerçek e-posta yollar, bulut admin şifresini değiştirir).
 
 **Bloklayan**: yok.
 
@@ -65,16 +60,10 @@
 - Vercel preview'ları giriş korumalı; canlı davranış için yerel üretim build'ini bulut Supabase'e bağla
   (`vercel env pull` → `next start`). Teknik tuzaklar `mimari.md`'nin sonunda.
 
-## Son oturum — 2026-09-24
+## Son oturum — 2026-12-10
 
-- STATUS 18 gün eskiydi ("2/100"); gerçek 37/100 yayında. Dokümanlar gerçeğe çekildi, biten maddeler
-  silindi (Faz A satırı, Thales onayı, "prompt'u ilk üç olaydan sonra ayarla", Claude API anıştırmaları,
-  olmayan `check-i18n.ts`). Plan: `yol-haritasi.md`, yeni **Faz Q**.
-- **Model sabitlendi** (PR #21): workflow `PIPELINE_MODEL` vermiyordu, hangi modelin yazdığı belli
-  değildi. Artık `claude-opus-5-5`; repo değişkeni ezer.
-- **Bağlantı hatası**: yükleyici her gece tek dosya yüklediği için sonradan gelen hedefler hiç
-  bağlanmıyordu (Newton → Kepler, Newton → Galileo, DNA → Mendel, İnsan Genomu → DNA canlıda yoktu).
-  `run.sh` artık her koşu sonunda bütün taslaklar üzerinden bağlantı geçişi yapıyor; ilk gece koşusunda
-  dördü de gelmeli. Uluğ Bey'in iki `builds_on` slug'ı yanlıştı (hiç bağlanamazdı); yükleyici artık
-  bilinmeyen slug'ı reddediyor.
-- **Doğruluk denetimi** (3 olay): 7 hata + 4 abartı. Bulgular `backend/content/audit/`.
+- STATUS 2,5 ay eskiydi: liste 11-28'de bitmiş, hat o günden beri her gece boş koşup "liste bitti"
+  diyordu. Gece zamanlaması kaldırıldı; dokümanlardan bitmiş M1 ve eski hat temposu silindi.
+- Kullanıcı Kırgızcayı okuyamadı → **Kırgızca yeniden yazım hattı** (ADR-040, PR #23). Ömer Hayyam ile
+  bir deneme koşusu kontrollerden geçti (~2 dk); kalitesine kullanıcı karar verecek.
+- Mevcut 100 Kırgızca metnin başlıkları tutarsızdı (aynı bölüm için 4-5 başlık); artık sabit dört başlık.

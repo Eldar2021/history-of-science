@@ -188,6 +188,7 @@ ilk bakılacak yer burası; açık palet `git log`'da, geri getirmek bir commit.
 - **Sonuçlar**: `ANTHROPIC_API_KEY` hiçbir ortamda gerekmiyor. Gece koşusu 16:00 UTC (Bişkek 22:00) +
   elle tetikleme; taslak JSON'u `main`'e doğrudan `content(draft):` diye yazar — kod dosyasına
   dokunmadığı için PR'dan geçmez. Kotayı Max planı taşır: gecede bir olay, koşu başına bir oturum.
+  (2026-12-10: liste bitti, gece zamanlaması kaldırıldı; hat elle çalışır. Gece işi artık ADR-040.)
   Sırlar, kimlik sırası ve durdurma `mimari.md`'nin "İçerik hattı" bölümünde.
 - **İlk koşuda öğrenilen**: CI'da `claude -p` prompt'u argüman olarak verilince model görevi almamış gibi
   davrandı (aynı çağrı bu makinede çalışıyordu). Prompt stdin'e alındı, talimat "bu mesaj görevin"
