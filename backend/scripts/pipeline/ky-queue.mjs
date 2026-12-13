@@ -44,9 +44,11 @@ function slugsIn(tree) {
 
 /** Slugs written on pipeline branches that are still waiting for the user. */
 function pendingSlugs(done) {
+  // The trailing * matters: for-each-ref treats a pattern without a glob as whole path components, so
+  // "pipeline/ky-" would match no branch at all and every pending event would be written again.
   let branches = [];
   try {
-    branches = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/pipeline/ky-")
+    branches = git("for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/pipeline/ky-*")
       .split("\n")
       .filter(Boolean);
   } catch {
