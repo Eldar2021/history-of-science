@@ -348,6 +348,7 @@
       "missing": "Geride kalan diller",
       "missingHint": "Yayındaki {total} olaydan kaçında o dilde metin yok. Tıklayınca listelenir.",
       "recent": "En son düzenlenenler"
-    }
+    },
+    "loading": "Yükleniyor…"
   }
 }

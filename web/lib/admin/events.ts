@@ -152,12 +152,13 @@ export const getAdminEvent = cache(async (id: string): Promise<AdminEvent | null
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("events")
-    .select("*, event_translations(*), event_disciplines(disciplines(slug)), sources(title, url, kind), event_people(role, people(slug, birth_year, death_year, person_translations(locale, name)))")
+    // Two FKs point at events from event_links, so both hops name the one they follow.
+    .select("*, event_translations(*), event_disciplines(disciplines(slug)), sources(title, url, kind), event_people(role, people(slug, birth_year, death_year, person_translations(locale, name))), event_links!event_links_from_event_id_fkey(type, note, target:events!event_links_to_event_id_fkey(slug))")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error(`admin event failed: ${error.message}`);
   if (!data) return null;
-  const { event_translations, event_disciplines, sources, event_people, ...row } = data;
+  const { event_translations, event_disciplines, sources, event_people, event_links, ...row } = data;
 
   const translations: AdminEvent["translations"] = {};
   (event_translations as TranslationRow[]).forEach((t) => { translations[t.locale] = t; });
@@ -178,21 +179,9 @@ export const getAdminEvent = cache(async (id: string): Promise<AdminEvent | null
     })
     .sort((a, b) => (a.birth_year ?? 9999) - (b.birth_year ?? 9999));
 
-  // Two FKs point at events from event_links, so the target slug is a second, unambiguous query.
-  const { data: linkRows } = await supabase
-    .from("event_links")
-    .select("to_event_id, note")
-    .eq("from_event_id", id)
-    .eq("type", "builds_on");
-  const targetIds = (linkRows ?? []).map((l) => l.to_event_id);
-  const slugById = new Map<string, string>();
-  if (targetIds.length) {
-    const { data: targets } = await supabase.from("events").select("id, slug").in("id", targetIds);
-    (targets ?? []).forEach((t) => slugById.set(t.id, t.slug));
-  }
-  const builds_on = (linkRows ?? [])
-    .map((l) => ({ slug: slugById.get(l.to_event_id) ?? "", note: l.note }))
-    .filter((l) => l.slug);
+  const builds_on = (event_links as Array<{ type: string; note: string | null; target: { slug: string } | null }>)
+    .filter((l) => l.type === "builds_on" && l.target)
+    .map((l) => ({ slug: l.target!.slug, note: l.note }));
 
   return {
     row: row as EventRow,
