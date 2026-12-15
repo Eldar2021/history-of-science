@@ -348,6 +348,7 @@
       "missing": "Languages behind",
       "missingHint": "Of {total} live events, how many have no text in each language. Click one to list them.",
       "recent": "Last edited"
-    }
+    },
+    "loading": "Loading…"
   }
 }

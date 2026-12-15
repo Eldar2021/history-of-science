@@ -205,6 +205,10 @@ Metadata, sitemap, robots, OG ve hata bildirimi mailto'su hepsi onu okur.
 - Yerel Docker **Colima**, Docker Desktop yok. Supabase CLI Homebrew'dan. `supabase db reset` migration + seed.
 - Şema değişikliği = yeni migration + `npm run gen:types`.
 - `main` = üretim (Vercel). Feature branch → PR → preview (giriş korumalı) → merge.
+- **Bölge**: Vercel fonksiyonları `fra1` (`web/vercel.json`), Supabase `eu-central-1`. İkisi aynı şehirde
+  kalmalı: admin bir sayfa için 5-7, bir kayıt için ~20 sorguyu art arda atar; varsayılan `iad1`'de her
+  biri Atlantik'i geçiyordu (~90 ms) ve kaydetme saniyeler sürüyordu. Canlıda `x-vercel-id` başlığının
+  ikinci parçası fonksiyon bölgesidir (`arn1::fra1::…`).
 - `npm run check` ve `npm run e2e` (Playwright, üretim build + yerel Supabase + kurulu Chrome) PR öncesi yeşil.
 - Vitest Next'e bağımlı bileşenleri çözemiyor → saf mantık `lib/` altında, testler orada.
 - Performans: hedef modern telefon, Lighthouse mobil 90+. Fontlar `next/font` self-host (latin, latin-ext,
