@@ -1,5 +1,5 @@
 {
-  "note": "Production queue for the content pipeline. `rank` is the order the agent writes them; `importance` is the event's weight on the timeline. They are not the same thing. See doc/icerik.md and ADR-036.",
+  "note": "Production queue for the content pipeline. `rank` is the order the agent writes them; `importance` is the event's weight on the timeline. They are not the same thing. See doc/content.md and ADR-036.",
   "count": 100,
   "events": [
     {

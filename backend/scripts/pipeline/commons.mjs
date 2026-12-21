@@ -2,7 +2,7 @@
 /**
  * Read an image's licence from the Wikimedia Commons API and build its caption.
  *
- * doc/icerik.md: "Lisans tahmin edilmez." A licence is a legal claim, so it is never something the
+ * doc/content.md: "Licences are never guessed." A licence is a legal claim, so it is never something the
  * model asserts — it is read from the file's own metadata here, and a file whose licence is not free
  * is refused rather than reported.
  *
@@ -34,7 +34,7 @@ const plain = (html) =>
     .trim();
 
 /**
- * The site publishes public domain, CC0, CC BY and CC BY-SA only (doc/icerik.md). NonCommercial and
+ * The site publishes public domain, CC0, CC BY and CC BY-SA only (doc/content.md). NonCommercial and
  * NoDerivatives are not free; "fair use" is not a licence we can carry. Decided on the machine-readable
  * `License` tag, falling back to the short name, and anything unrecognised counts as not free.
  */

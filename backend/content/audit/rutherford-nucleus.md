@@ -1,26 +1,26 @@
-# rutherford-nucleus — denetim 2026-09-24
+# rutherford-nucleus — audit 2026-09-24
 
-Yayındaki olayın bağımsız doğruluk kontrolü. İngilizce metin kontrol edildi; ru/ky/tr sayı ve adlar
-bakımından karşılaştırıldı. Düzeltme yolu: olayı admin'den `review`'a çek, taslağı dört dilde düzelt,
-yeniden yükle, yeniden yayınla.
+Independent accuracy check of the published event. The English text was checked; ru/ky/tr were compared for numbers
+and names. To correct it: set the event back to `review` in the admin, fix the draft in all four languages, load it
+again and republish.
 
-## Hatalar
+## Errors
 
-- "Henüz elektronik dedektör yoktu" ve Geiger sayacının "sintilasyon sayma düzeneğinin doğrudan
-  torunu" olduğu: Rutherford ile Geiger'in **1908 tarihli elektrikli sayacı** zaten vardı ve
-  Geiger-Müller sayacının atası odur. https://en.wikipedia.org/wiki/Geiger%E2%80%93Marsden_experiment
+- That "there were no electronic detectors yet" and that the Geiger counter is "a direct descendant of the
+  scintillation-counting set-up": Rutherford and Geiger's **electrical counter of 1908** already existed, and it is
+  the ancestor of the Geiger-Müller counter. https://en.wikipedia.org/wiki/Geiger%E2%80%93Marsden_experiment
 
-## Küçük
+## Minor
 
-- 8.000'de 1, **90 dereceden fazla** sapan parçacıkların oranı; "büyük açılarla, bazıları 90'dan
-  fazla" değil.
+- 1 in 8,000 is the share of particles deflected by **more than 90 degrees**, not "by large angles, some more than
+  90".
 
-## Yumuşatılmalı
+## To soften
 
-- Thomson'ın 1906 Nobel'i gazlarda elektrik iletimi içindi, elektronu keşfettiği "için" değil.
-- `if_you_were_there` alanındaki "Fizikçilerin çoğu hata sandı…" bir tahmin.
-- Gövde Rutherford'un McGill yıllarını atlıyor; Nobel'ini getiren çalışma orada yapıldı.
+- Thomson's 1906 Nobel Prize was for the conduction of electricity in gases, not "for" discovering the electron.
+- "Most physicists thought it was a mistake…" in `if_you_were_there` is a guess.
+- The body skips Rutherford's McGill years, where he did the work that won him the Nobel Prize.
 
-## Çeviriler
+## Translations
 
-İngilizceyle uyumlu; alıntılardaki çekinceler iyi aktarılmış.
+Consistent with the English; the caveats in the quotations are carried over well.

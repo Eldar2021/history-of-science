@@ -52,7 +52,7 @@ jobs:
           [ -z "$SUPABASE_URL" ] && missing="$missing SUPABASE_URL"
           [ -z "$SERVICE_KEY" ] && missing="$missing SUPABASE_SERVICE_ROLE_KEY"
           if [ -n "$missing" ]; then
-            echo "::error::Missing secrets:$missing — see doc/mimari.md"
+            echo "::error::Missing secrets:$missing — see doc/architecture.md"
             exit 1
           fi
 
@@ -88,7 +88,7 @@ jobs:
           # list it as one line.
           FILES="$(git status --porcelain --untracked-files=all backend/content/ky | awk '{print $2}')"
           if [ -z "$FILES" ]; then
-            notify "ℹ️ Uchkun Kırgızca: bu gece yazılan olay yok.
+            notify "ℹ️ Uchkun Kyrgyz: no events were written in this run.
           $(cat "$REPORT" 2>/dev/null | head -c 1500)"
             exit 0
           fi
@@ -102,16 +102,16 @@ jobs:
           git push -u origin "$BRANCH"
 
           BODY="$(printf '%s\n\n%s\n' \
-            "Kırgızca metinler baştan yazıldı (ADR-040). **Merge** = canlıya yazılır (ky-apply). Beğenmediğin olayın dosyasını sil; hepsini reddetmek için PR'ı kapat, olaylar kuyruğa döner." \
+            "Kyrgyz texts rewritten from scratch (ADR-040). **Merging** writes them to the live site (ky-apply). Delete the file of any event you do not like; to reject them all, close the PR and the events return to the queue." \
             "$(cat "$REPORT")")"
           # Creating a pull request needs "Allow GitHub Actions to create and approve pull requests" in the
           # repository settings. Without it the branch is still pushed and the message carries the link.
           if URL="$(gh pr create --base main --head "$BRANCH" \
                 --title "content(ky): rewrite $N events in Kyrgyz" --body "$BODY")"; then
-            notify "📖 Uchkun Kırgızca: $N olay okunmaya hazır.
+            notify "📖 Uchkun Kyrgyz: $N events are ready to read.
           $URL"
           else
             URL="https://github.com/${{ github.repository }}/compare/main...$BRANCH?expand=1"
-            notify "📖 Uchkun Kırgızca: $N olay yazıldı ama PR açılamadı (Actions'ın PR açma izni kapalı). PR'ı buradan aç:
+            notify "📖 Uchkun Kyrgyz: $N events were written but the PR could not be opened (Actions may not open PRs). Open it here:
           $URL"
           fi

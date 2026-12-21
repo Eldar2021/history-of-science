@@ -1,83 +1,91 @@
-# Uchkun (Учкун) — Bilim Tarihi Timeline
+# Uchkun (Учкун) — A Timeline of the History of Science
 
-İnsanlığın bilimle Thales'ten yapay zekâya nasıl geldiğini, bilim insanı olmayan meraklı insanlara,
-**bir zaman çizgisine düşmüş gibi** adım adım ve dört dilde (en, ru, ky, tr) anlatan site.
+A site that tells curious people who are not scientists how humanity got from Thales to artificial
+intelligence, step by step, **as if they had fallen into a timeline**, in four languages (en, ru, ky, tr).
 
-Yayında: https://history-of-science.vercel.app · Güncel durum: [doc/STATUS.md](doc/STATUS.md)
+Live: https://history-of-science.vercel.app · Current state: [doc/STATUS.md](doc/STATUS.md)
 
-## Neden
+## Why
 
-> "Şu anki bilgimle o yüzyıllara gitseydim hiçbir şey yapamazdım. Ne elektriği ne ilacı ne bir makineyi
-> bulabilirdim. Her şeyi bilmiş gibi kullanıyoruz ama aslında hiçbir şeyi bilmiyoruz."
+> "If I travelled back to those centuries with what I know today, I could not do a thing. I could not
+> come up with electricity, or medicine, or a single machine. We use everything as if we understood it,
+> but really we understand none of it."
 
-Bu cümle projenin ruhu. Site bir ansiklopedi değil, bir hayret yolculuğu. Amaç bilgi yığmak değil,
-"bu nasıl oldu da böyle oldu?" sorusunu her adımda hissettirmek.
+That thought is the soul of the project. The site is not an encyclopedia but a journey of wonder. The aim
+is not to pile up information; it is to make the reader ask "how on earth did this come about?" at every
+step.
 
-Mevcut kaynaklar iki uçta: Wikipedia doğru ama kuru ve bağlantısız; popüler kitaplar sürükleyici ama
-taranamaz, dört dilde yok, Kırgızca hiç yok. Aradaki boşluk: zamanda gezinilebilir, zincirleme anlatan,
-hafif, çok dilli bir kaynak.
+What exists today sits at two extremes. Wikipedia is accurate but dry and disconnected; popular books are
+gripping but cannot be browsed, do not exist in four languages, and do not exist in Kyrgyz at all. The gap
+in between: a light, multilingual source you can move through in time, where each story leads to the next.
 
-## Kim için
+## Who it is for
 
-Birincil kitle **meraklı yetişkin**: 25-45 yaş, bilim insanı değil, teknolojiyi kullanıyor ama "nasıl"ını
-bilmiyor. Akşam telefonundan 20 dakika kaydırır, bir olaya dalar, zinciri takip eder. Onun için
-tasarlarsak lise öğrencisi de öğretmen de faydalanır; tersi doğru değil.
+The primary audience is the **curious adult**: 25-45, not a scientist, uses technology without knowing how
+it works. They scroll on their phone for 20 minutes in the evening, sink into one event and follow the
+chain. If we design for them, students and teachers benefit too; the reverse is not true.
 
-İkincil: lise öğrencisi (Bişkek/İstanbul/Almatı), fen ve tarih öğretmeni, ve Kırgızca/Rusça okuyucu —
-El-Harezmi'yi, El-Biruni'yi, Uluğ Bey'i kendi dilinde okuyan Orta Asyalı.
+Secondary: secondary-school students (Bishkek, Istanbul, Almaty), science and history teachers, and readers
+of Kyrgyz and Russian: Central Asians reading about al-Khwarizmi, al-Biruni and Ulugh Beg in their own
+language.
 
-## Ürün ilkeleri
+## Product principles
 
-Her karar bu altı ilkeyle sınanır. Çelişirse ilke kazanır.
+Every decision is tested against these six. When they conflict with it, the principle wins.
 
-1. **Önce hikâye, sonra ansiklopedi.** "Ne oldu"dan çok "neden önemliydi" ve "önceki neye dayandı".
-2. **Hiçbir keşif tek başına değildir.** Olaylar arası bağlantı birinci sınıf veridir, süs değil.
-3. **"Orada olsaydın" hissi.** Her olayda o günün insanının neyi bilmediğini hatırlatan küçük bir kutu.
-4. **Dürüst tarih.** Tarihler yaklaşıktır, öncelik tartışmalıdır, "kim buldu" çoğu zaman "kimler buldu"dur.
-   Belirsizliği saklamayız. Her sayfada dürüstlük bandı: "Bu siteyi yapan kişi tarihçi ya da bilim insanı
-   değil. Bir hata gördüyseniz lütfen bildirin." Zayıflık değil, güven kaynağı.
-5. **Dört dil eşit vatandaştır.** Kırgızca ikinci sınıf olmayacak. Bir olay dört dilde yoksa "eksik"
-   görünür, gizlenmez. Bir olayın dört dili tek seferde yazılır; İngilizce kaynak dildir, önce yayınlanan
-   dil değil.
-6. **Hafif ve hızlı.** Zayıf telefonda, yavaş internette bile akar. Süs animasyonu içerikten önce gelmez.
+1. **Story first, encyclopedia second.** Less "what happened", more "why it mattered" and "what it built on".
+2. **No discovery stands alone.** Links between events are first-class data, not decoration.
+3. **The "if you were there" feeling.** Every event has a small box recalling what people of the day did not
+   know.
+4. **Honest history.** Dates are approximate, priority is disputed, and "who discovered it" usually has more
+   than one answer. We do not hide uncertainty. Every page carries the honesty band: the person who made this
+   site is not a historian or a scientist, so please report any mistake you find. That is a source of trust,
+   not a weakness.
+5. **Four languages are equal citizens.** Kyrgyz will not be second class. An event missing from a language
+   is shown as missing, not hidden. All four languages of an event are written in one go; English is the
+   source language, not the one published first.
+6. **Light and fast.** It has to flow on a weak phone and a slow connection. Decorative animation never comes
+   before content.
 
-## Neyi yapmıyoruz
+## What we do not do
 
-Wikipedia klonu değil (bir olay, bir hikâye; ansiklopedi maddesi değil). Ders kitabı değil (formül, ispat, sınav yok).
-Sosyal ağ değil (yorum, hesap, forum yok). "Her şey" değil — seçici olmak özelliktir.
+Not a Wikipedia clone (one event, one story; not an encyclopedia entry). Not a textbook (no formulas, proofs
+or exams). Not a social network (no comments, accounts or forum). Not "everything": being selective is a
+feature.
 
-## Fark yaratan üç şey
+## Three things that set it apart
 
-- **Küre + zaman şeridi** (yayında): bilginin İskenderiye → Bağdat → Semerkant → Londra göçü, zaman
-  çizelgesiyle aynı ekranda.
-- **"Buraya nasıl geldik?" zinciri** (Faz D): bir olaydan geriye bağımlılık zinciri. Akıllı telefon →
-  mikroişlemci → transistör → kuantum mekaniği → Maxwell → Faraday → Volta.
-- **Dürüstlük bandı** (yayında): 4. ilke, her sayfada.
+- **Globe + timeline strip** (live): knowledge migrating from Alexandria to Baghdad to Samarkand to London,
+  on the same screen as the timeline.
+- **The "how did we get here?" chain** (Phase D): the chain of dependencies running back from an event.
+  Smartphone → microprocessor → transistor → quantum mechanics → Maxwell → Faraday → Volta.
+- **The honesty band** (live): principle 4, on every page.
 
-## Başarı ölçütü
+## What success looks like
 
-200+ yayınlanmış olay, 150+'si dört dilde, 300+ bağlantı, Lighthouse mobil 90+, 100 gerçek kullanıcı.
-1 yıl sonunda: bir öğretmen sınıfta kullanmış olsun. Bir öğrenci "bu siteden dolayı fizik bölümünü
-seçtim" desin.
+200+ published events, 150+ of them in all four languages, 300+ links, Lighthouse mobile 90+, 100 real users.
+After one year: a teacher has used it in class, and a student says "I chose to study physics because of this
+site".
 
-## İsim
+## Name
 
-**Uchkun / Учкун** — Kırgızca "kıvılcım". Latin ve Kiril yazımı birlikte kullanılır. Alan adı henüz yok
-(uchkun.science / .kg / .org adayları, Faz C).
+**Uchkun / Учкун** is Kyrgyz for "spark". The Latin and Cyrillic spellings are used together. There is no
+domain yet (candidates: uchkun.science / .kg / .org, Phase C).
 
-## Klasörler ve çalıştırma
+## Layout and running it
 
-`doc/` çalışan hafıza · `web/` Next.js sitesi + `/admin` · `backend/` Supabase migration'ları, seed,
-script'ler · `.github/` her PR'da CI, her gece veritabanı yedeği · `mobile/` Flutter (sonra, boş).
-Çalışma kuralları `CLAUDE.md`'de.
+`doc/` working memory · `web/` the Next.js site and `/admin` · `backend/` Supabase migrations, seed and
+scripts · `.github/` CI on every pull request and a nightly database backup · `mobile/` Flutter (later, not
+started). The working rules are in [CLAUDE.md](CLAUDE.md).
 
-```
+```bash
 colima start                      # Docker
-cd backend && supabase start      # yerel Postgres + Auth
-cd web && npm run dev             # site + admin
+cd backend && supabase start      # local Postgres + Auth
+cd web && npm install && npm run dev   # site + admin
 ```
 
-`cd web && npm run check` typecheck + lint + unit test; `npm run e2e` Playwright.
-Ayrıntı: [doc/mimari.md](doc/mimari.md).
+The first run also needs `web/.env.local`: see [backend/README.md](backend/README.md).
+`cd web && npm run check` runs typecheck, lint and unit tests; `npm run e2e` runs Playwright.
+Details: [doc/architecture.md](doc/architecture.md).
 
-Tasarım referansı: https://eyes.nasa.gov/apps/solar-system/#/earth
+Design reference: https://eyes.nasa.gov/apps/solar-system/#/earth

@@ -1,4 +1,4 @@
 backup/
 
-# Cloud credentials for a pipeline run started from this machine (doc/hat-kurulum.md).
+# Cloud credentials for a pipeline run started from this machine (doc/architecture.md).
 .env.pipeline

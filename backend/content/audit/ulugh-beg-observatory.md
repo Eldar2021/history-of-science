@@ -1,38 +1,37 @@
-# ulugh-beg-observatory — denetim 2026-09-24
+# ulugh-beg-observatory — audit 2026-09-24
 
-Yayındaki olayın bağımsız doğruluk kontrolü. İngilizce metin kontrol edildi; ru/ky/tr sayı ve adlar
-bakımından karşılaştırıldı. Düzeltme yolu: olayı admin'den `review`'a çek, taslağı dört dilde düzelt,
-yeniden yükle, yeniden yayınla.
+Independent accuracy check of the published event. The English text was checked; ru/ky/tr were compared for numbers
+and names. To correct it: set the event back to `review` in the admin, fix the draft in all four languages, load it
+again and republish.
 
-## Hatalar
+## Errors
 
-- "Son hayattaki yazarının ölümünden iki yüz yıldan fazla sonra": Ali Kuşçu 1474'te öldü, Hyde'ın
-  Latince baskısı 1665. Arada **191 yıl** var. tr/ru/ky'de de aynı hata.
-- El-Kaşi'nin davet edildiğinde pi'yi "zaten on altı ondalık basamağa kadar hesaplamış" olduğu
-  söyleniyor. O hesap **1424'te, Semerkant'ta**, oraya taşındıktan sonra yapıldı.
-  https://en.wikipedia.org/wiki/Jamshid_al-Kashi
+- "More than two hundred years after the death of its last surviving author": Ali Qushji died in 1474 and Hyde's Latin
+  edition is from 1665. That is **191 years**. The same error is in tr/ru/ky.
+- Al-Kashi is said to have "already calculated pi to sixteen decimal places" when he was invited. He did that
+  calculation **in 1424, in Samarkand**, after he had moved there. https://en.wikipedia.org/wiki/Jamshid_al-Kashi
 
-## Gerçek diye anlatılan efsane
+## Legend told as fact
 
-- Rasathanenin dinî grup tarafından "yıkıldığı", `if_you_were_there` alanında da "birkaç ay içinde".
-  Babür 1500'lerin başında binayı hâlâ ayakta, üç katlı olarak anlatıyor. Kaynaklar yalnızca 1449'dan
-  sonra çöktüğünü söylüyor. https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory ·
+- That the observatory was "demolished" by a religious group, and "within a few months" in `if_you_were_there`. In the
+  early 1500s Babur describes the building as still standing, three storeys high. Sources say only that it fell into
+  ruin after 1449. https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory ·
   http://pro.unibz.it/staff2/fzavatti/corso/ulugh-beg.htm
 
-## Abartı
+## Exaggeration
 
-- "Bir yıldızın konumunu yaklaşık beş açı saniyesi hassasiyetle okuyordu": bu, yay üzerindeki 1 mm'lik
-  çentiklerin aralığı; okumanın doğruluğu değil. Fahri sekstantı da daha çok Güneş gözlemi içindi.
+- "Read a star's position to within about five arcseconds": that is the spacing of the 1 mm marks on the arc, not the
+  accuracy of the reading. The Fakhri sextant was also used mostly to observe the Sun.
 
-## Yumuşatılmalı
+## To soften
 
-- "Kendi anlatımına göre gökyüzünü savaştan çok önemsiyordu": kaynak bulunamadı.
-- "Babasının hacca benzeyen bir yolculuğa çıkmasına izin verdi": Uluğ Bey'in önce oğluna savaşı
-  kaybettiğini atlıyor.
-- Vyatkin Rus'tu, "Özbek-Rus" değil.
-- sin 1° değeri: MacTutor ~16 ondalığa kadar uyduğunu söylüyor; "on bir" az gösteriyor (zararsız).
+- "By his own account he cared far more about the sky than about war": no source found.
+- "Allowed his father to set out on a journey resembling the hajj": leaves out that Ulugh Beg had first lost the war to
+  his son.
+- Vyatkin was Russian, not "Uzbek-Russian".
+- The value of sin 1°: MacTutor says it agrees to ~16 decimals; "eleven" understates it (harmless).
 
-## Çeviriler
+## Translations
 
-- ky yazım hataları: "Тихо Браненин", "Кази-задениндин".
-- ru gövdede "ал-Каши", kişi kaydında "Аль-Каши".
+- ky spelling mistakes: "Тихо Браненин", "Кази-задениндин".
+- ru has "ал-Каши" in the body and "Аль-Каши" in the person record.
