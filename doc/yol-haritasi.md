@@ -51,7 +51,7 @@ araştırma değil, **yazarken süsleme**; ve bu önlenebilir.
       insanı değilsin; onayın anlamlı olması için neye bakacağını ekran söylemeli.
 - [ ] **Q5 Düzeltmeler sayfası.** Yayından sonra düzeltilen her hata herkese açık listelenir
       (`/corrections`, dört dil). 4. ilke; ayrıca bir okuyucunun hata bildirmesini ödüllendirir.
-- [ ] **Q6 Kırgızca.** Metinler gece hattıyla baştan yazılıyor (ADR-040, gecede 10, PR ile).
+- [ ] **Q6 Kırgızca.** 100 metnin hepsi baştan yazıldı (ADR-040).
       Kalan: 21 `check` terimi ve bir Kırgızca okuyucu (S13 öne çekildi). Denetimde
       Kırgızca gövdelerde yazım hatası da çıktı ("Тихо Браненин"). Hiçbir çeviri `reviewed` değil.
 
