@@ -29,9 +29,9 @@ jobs:
     name: write the next event
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -97,7 +97,7 @@ jobs:
           git commit -m "content(draft): $(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
           git push
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ always() && inputs.check_only != true }}
         with:
           name: draft-${{ github.run_id }}

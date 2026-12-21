@@ -75,8 +75,7 @@ domain yet (candidates: uchkun.science / .kg / .org, Phase C).
 ## Layout and running it
 
 `doc/` working memory · `web/` the Next.js site and `/admin` · `backend/` Supabase migrations, seed and
-scripts · `.github/` CI on every pull request and a nightly database backup · `mobile/` Flutter (later, not
-started). The working rules are in [CLAUDE.md](CLAUDE.md).
+scripts · `.github/` CI on every pull request and a nightly database backup. The working rules are in [CLAUDE.md](CLAUDE.md).
 
 ```bash
 colima start                      # Docker

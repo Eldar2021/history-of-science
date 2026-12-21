@@ -17,8 +17,8 @@ jobs:
     name: dump the cloud database
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
         with:
           version: latest
 
@@ -44,11 +44,18 @@ jobs:
         run: |
           mkdir -p dump
           supabase db dump --db-url "$DB_URL" -f dump/schema.sql
-          supabase db dump --db-url "$DB_URL" -f dump/data.sql --data-only
+          # Only our own tables. This repository is public and so are its artifacts: the auth schema holds the
+          # admin's e-mail, password hash and session tokens. After a restore, recreate the account with
+          # backend/scripts/cloud-admin-password.sh.
+          supabase db dump --db-url "$DB_URL" -f dump/data.sql --data-only --schema public
+          if grep -q '"auth"\."' dump/data.sql; then
+            echo "::error::The dump contains auth data; refusing to upload it."
+            exit 1
+          fi
           supabase db dump --db-url "$DB_URL" -f dump/roles.sql --role-only
           ls -lh dump
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: uchkun-db-${{ github.run_id }}
           path: dump

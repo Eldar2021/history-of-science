@@ -52,8 +52,6 @@ For the cloud: write the output to a file and run it in the Supabase Studio SQL 
 **Publishing is a human action** (ADR-014): the admin at `/admin/events`. For local experiments only:
 `update events set status='published' where slug='...'`.
 
-Reset: `supabase/snippets/reset-content.sql` empties the content tables and keeps the reference data.
-
 ## Folders
 
 - `supabase/migrations/NNNN_*.sql` — schema, in order. A change = a new file (`/com_migration`).

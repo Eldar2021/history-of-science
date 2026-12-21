@@ -30,7 +30,7 @@ web/
 │   └── globals.css        # design tokens, the only source
 ├── components/            # globe/ (Globe, GlobeHome, EventStrip, TimeRibbon), event/, admin/, Site*
 ├── lib/
-│   ├── supabase/          # env (single gate), server, client, anon (no cookies), session, types (generated)
+│   ├── supabase/          # env (single gate), server, anon (no cookies), session, types (generated)
 │   ├── i18n/              # formatYear, formatPlace: the single sources of truth
 │   ├── globe/             # projection, sphere (CPU fallback), webgl, strip, layout, events; pure, Vitest
 │   ├── timeline/xScale.ts # time scale; the strip and, later, the Explore canvas
