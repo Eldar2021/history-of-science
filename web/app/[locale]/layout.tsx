@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { absolute, alternates, SITE_ORIGIN } from "@/lib/site";
@@ -33,11 +33,14 @@ export default async function LocaleLayout({ children, panel, params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "nav" });
   const skipToContent = t("skipToContent");
+  // What the provider is given is written into every page. The admin's texts are most of the file and
+  // no visitor ever sees them; the admin has its own layout.
+  const messages = Object.fromEntries(Object.entries(await getMessages({ locale })).filter(([ns]) => ns !== "admin"));
 
   return (
     <html lang={locale} className={`${fontClassName} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-base text-primary">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           {/* Off screen until it is tabbed to: the first stop for a keyboard, ahead of the whole bar. */}
           <a href="#main" className="skip-link">{skipToContent}</a>
           {/* panel: an event opened from the home globe renders over it (intercepting route). */}

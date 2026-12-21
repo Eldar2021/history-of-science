@@ -5,6 +5,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { useTranslations } from "next-intl";
 import { remarkUchkun } from "@/lib/content/remarkUchkun";
+import { imageProps } from "@/lib/media";
 import { ALERT_KINDS, parseImageCredit, type AlertKind } from "@/lib/content/markdown";
 import "katex/dist/katex.min.css";
 
@@ -50,13 +51,22 @@ function YouTube({ id, title }: { id: string; title: string }) {
   );
 }
 
-export function Markdown({ source, className }: { source: string; className?: string }) {
+type Props = {
+  source: string;
+  className?: string;
+  /** The level a `##` renders at: one under the title of whatever holds the body. */
+  headingLevel?: "h2" | "h3";
+};
+
+export function Markdown({ source, className, headingLevel: Section = "h3" }: Props) {
   const t = useTranslations("content");
+  // Some bodies start their sections at `###`; without a `##` above them those are the sections.
+  const Sub = !/^#{1,2}\s/m.test(source) ? Section : Section === "h2" ? "h3" : "h4";
 
   const components: Components = {
-    h1: ({ children }) => <h3 className="pt-2 font-display text-title-lg text-primary">{children}</h3>,
-    h2: ({ children }) => <h3 className="pt-2 font-display text-title-lg text-primary">{children}</h3>,
-    h3: ({ children }) => <h3 className="pt-2 font-display text-title text-primary">{children}</h3>,
+    h1: ({ children }) => <Section className="pt-2 font-display text-title-lg text-primary">{children}</Section>,
+    h2: ({ children }) => <Section className="pt-2 font-display text-title-lg text-primary">{children}</Section>,
+    h3: ({ children }) => <Sub className="pt-2 font-display text-title text-primary">{children}</Sub>,
     h4: ({ children }) => <h4 className="pt-1 font-display text-title text-secondary">{children}</h4>,
     ul: ({ children }) => <ul className="list-disc space-y-1 pl-5 marker:text-muted">{children}</ul>,
     ol: ({ children }) => <ol className="list-decimal space-y-1 pl-5 marker:text-muted">{children}</ol>,
@@ -107,7 +117,7 @@ export function Markdown({ source, className }: { source: string; className?: st
     img: ({ node, src, alt, title }) => {
       const image = (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={typeof src === "string" ? src : ""} alt={alt ?? ""} loading="lazy" className="w-full rounded-image" />
+        <img {...imageProps(typeof src === "string" ? src : "")} alt={alt ?? ""} loading="lazy" className="w-full rounded-image" />
       );
       // Inline in a sentence: no <figure>, which may not sit inside the <p> around it.
       if (marker(node, "figure") === undefined) return image;

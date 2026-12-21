@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/i18n/formatYear";
 import { formatYear, formatYearRangeParts } from "@/lib/i18n/formatYear";
 import { parseInline } from "@/lib/content/markdown";
-import { imageUrl } from "@/lib/media";
+import { imageProps, opensWithImage } from "@/lib/media";
 import { Markdown } from "@/components/content/Markdown";
 import type { EventDetail as Detail, LinkedEvent } from "@/lib/queries/types";
 
@@ -81,14 +81,15 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
         </div>
       </header>
 
-      {event.image_path && (
+      {/* Many bodies open with the cover picture itself; showing it twice in a row reads as a mistake. */}
+      {event.image_path && !opensWithImage(event.body, event.image_path) && (
         <figure className="mt-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={imageUrl(event.image_path)}
+            {...imageProps(event.image_path)}
             alt=""
             className="w-full rounded-image"
-            loading="lazy"
+            fetchPriority="high"
           />
           {event.image_credit && (
             <figcaption className="mt-1.5 text-label text-muted">
@@ -102,7 +103,7 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
         </figure>
       )}
 
-      {event.body && <Markdown source={event.body} className="mt-6 space-y-3 text-body text-primary" />}
+      {event.body && <Markdown source={event.body} headingLevel={Sub} className="mt-6 space-y-3 text-body text-primary" />}
 
       {event.why_it_matters && (
         <section className="mt-6 rounded-lg bg-elevated px-4 py-3">
