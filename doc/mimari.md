@@ -80,7 +80,7 @@ birikirse hat kendiliğinden durur (ADR-014).
 
 ### Kırgızca yeniden yazım (ADR-040)
 
-`ky-rewrite.yml` (18:00 UTC) → `ky-run.sh`: `ky-queue.mjs next` sıradaki 10 olayı verir, her biri için
+`ky-rewrite.yml` (yalnızca elle) → `ky-run.sh`: `ky-queue.mjs next` sıradaki 10 olayı verir, her biri için
 `ky-queue.mjs source` canlı metni okur, `prompts/ky.md` ayrı bir `claude -p` oturumunda yazar,
 `ky-file.mjs render` doğrulayıp `backend/content/ky/<slug>.md` üretir. İş akışı `pipeline/ky-<tarih>-<n>`
 dalına itip PR açar. Merge → `ky-apply.yml` → `ky-file.mjs sql` → `psql` (yalnızca `status='machine'`
@@ -191,7 +191,7 @@ TELEGRAM_BOT_TOKEN= / TELEGRAM_CHAT_ID= / CONTENT_PIPELINE_ENABLED=   # hat; hi�
 | -------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | CI             | `.github/workflows/ci.yml`                                                          | Her PR: `npm run check` + yerel Supabase'li Playwright                          |
 | Yedek          | `.github/workflows/backup.yml`, `scripts/backup.sh`                                 | Gece 02:00 UTC, 90 gün artefakt; `SUPABASE_DB_URL` sırrı                        |
-| İçerik hattı   | `.github/workflows/content-pipeline.yml`, `ky-rewrite.yml`, `ky-apply.yml`          | olay yazımı elle; Kırgızca 18:00 UTC + merge'de; sırlar ve durdurma aşağıda     |
+| İçerik hattı   | `.github/workflows/content-pipeline.yml`, `ky-rewrite.yml`, `ky-apply.yml`          | olay ve Kırgızca yazımı elle; `ky-apply` merge'de; sırlar ve durdurma aşağıda     |
 | Hata sayfası   | `app/[locale]/error.tsx`, `app/global-error.tsx`                                    | İlki dört dilde, ikincisi son çare İngilizce                                    |
 | Keşif          | `app/sitemap.ts`, `app/robots.ts`, `lib/site.ts`                                    | Dil başına ana sayfa + yayınlanmış olaylar, `hreflang` + `x-default`, canonical |
 | Paylaşım       | `app/[locale]/opengraph-image.tsx` (+ olay için)                                    | `next/og`, Literata (OFL) `web/assets`'ten, 1200×630                            |

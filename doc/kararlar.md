@@ -222,6 +222,7 @@ ilk bakılacak yer burası; açık palet `git log`'da, geri getirmek bir commit.
   Telegram PR açma bağlantısını getirir. `GITHUB_TOKEN` ile açılan PR'da CI koşmaz; PR yalnızca içerik
   dosyası içerir. Claude'un Kırgızcası Türkçe ve Rusçasından zayıf kalır: bu, Kırgızca okuyucu (S13)
   ihtiyacını kaldırmaz.
+  (2026-12-21: 100 olayın hepsi yazıldı, gece zamanlaması kaldırıldı; hat elle çalışır.)
 
 ---
 

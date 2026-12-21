@@ -9,7 +9,7 @@ The content pipeline's data (ADR-036).
 - `drafts/<slug>.json` — one event per file, all four languages, always `status: "review"`.
   Publishing is a human action (ADR-014), so nothing here writes `published`.
 - `ky/<slug>.md` — the rewritten Kyrgyz text of a published event (ADR-040). Arrives by pull request
-  from the nightly `ky-rewrite` workflow; merging it is what writes it to the database (`ky-apply`).
+  from the `ky-rewrite` workflow (run by hand); merging it is what writes it to the database (`ky-apply`).
 
 Load a draft with `node backend/scripts/draft-to-sql.mjs <file|dir> | psql ...`. It validates the
 draft against the contract first (summary length, licences, callout kinds, two sources) and refuses

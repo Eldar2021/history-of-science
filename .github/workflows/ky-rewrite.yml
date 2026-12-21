@@ -1,14 +1,13 @@
 name: Kyrgyz rewrite
 
-# Every night, rewrite the Kyrgyz text of the next ten published events (ADR-040) and open a pull request
-# with them. Nothing here touches the database: the text reaches the site when the user merges the pull
+# Rewrite the Kyrgyz text of the next ten published events (ADR-040) and open a pull request with them.
+# Manual only since 2026-12-21: all 100 published events are rewritten. Run it by hand after publishing
+# new events, or with `slugs` to write chosen events again.
+# Nothing here touches the database: the text reaches the site when the user merges the pull
 # request, which runs ky-apply.yml. Closing a pull request without merging hands its events back.
 #
 # Same subscription and model pin as the content pipeline (ADR-039): CLAUDE_CODE_OAUTH_TOKEN, no API key.
 on:
-  schedule:
-    # 18:00 UTC = 00:00 in Bishkek, two hours after the content pipeline so the two never share a slot.
-    - cron: "0 18 * * *"
   workflow_dispatch:
     inputs:
       count:

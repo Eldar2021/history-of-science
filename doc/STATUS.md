@@ -5,10 +5,9 @@
 
 ## Şu an
 
-- **Faz**: M1 bitti (100 olay yazıldı, 2026-12-10'da canlı sitemap'te **98 yayında**; kalan 2 muhtemelen
-  incelemede). Şimdi **Faz Q (doğruluk)** ve **Kırgızcanın baştan yazımı**.
-- **Kırgızca hat** (ADR-040, PR #23): gecede 10 yayındaki olay, olay başına bir `claude -p` oturumu
-  (Opus 5.5), çıktı `backend/content/ky/<slug>.md` → PR → merge = canlı. ~10 gecede 98 olay.
+- **Faz**: M1 bitti: **100 olay yayında**. Şimdi **Faz Q (doğruluk)**.
+- **Kırgızca** (ADR-040): 100 olayın hepsi yeniden yazıldı ve merge edildi (2026-12-20). Hat artık yalnızca
+  elle çalışır.
 - **Olay yazma hattı** (ADR-039): 100'lük liste 2026-11-28'de bitti; gece zamanlaması kaldırıldı, yalnızca
   elle. Uzatma (`extension-queue.json`) kullanıcının kararı.
 - **Bulut**: Supabase **uchkun** `hsllmvouqayaccubodcl`, migration 0001-0004. Vercel prod, `main`
@@ -18,16 +17,14 @@
 
 ## Açık işler
 
-1. **Kırgızca hat**: PR #23 merge, ilk gece PR'ını oku; gerekirse `prompts/ky.md` ayarı.
-2. **Sitede kırık olanlar** (`yol-haritasi.md` "Şimdi"): önce 15 MB'lık Commons görselleri, sonra
+1. **Sitede kırık olanlar** (`yol-haritasi.md` "Şimdi"): önce 15 MB'lık Commons görselleri, sonra
    bağlantılı yıllarda kaybolan "yaklaşık" (migration ister).
-3. **Faz Q3**: yayındaki 98 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
+2. **Faz Q3**: yayındaki 100 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
    Q1/Q2 (iddia defteri, bağımsız doğrulayıcı) yalnızca liste uzatılırsa gerekir; Q3'ün doğrulayıcısı Q2.
 
 ## Kullanıcıdan bekleyen
 
-1. **PR #23'ü merge et** ve GitHub → Settings → Actions → General → "Allow GitHub Actions to create and
-   approve pull requests" aç (kapalıysa Telegram PR açma bağlantısı getirir).
+1. **Yeni Kırgızca metinleri canlıda oku**: okunuyor mu? Kötü olan olay `slugs` ile yeniden yazdırılır.
 2. **Üç olaydaki yedi hatayı düzelt ya da Q3'ü bekle.** Bulgular `backend/content/audit/` altında.
 3. **Kırgızca sözlükte 21 giriş `"confidence": "check"`** ve bir Kırgızca okuyucu (S13).
 4. Canlıda şifre sıfırlama hiç denenmedi (gerçek e-posta yollar, bulut admin şifresini değiştirir).
