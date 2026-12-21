@@ -28,13 +28,16 @@
 4. Password reset has never been tried in production (it sends a real e-mail and changes the cloud admin password).
 5. **Licence**: the repository is public but has no `LICENSE` file, so nobody may legally reuse the code.
 
-**Blocking**: nothing.
+**Blocking**: backups made before 2026-12-22 contain the admin's e-mail, password hash and session tokens, and are publicly downloadable.
+Delete those artifacts, then change the cloud admin password and end its sessions.
 
 ## Living notes
 
-- **The only copy of the 43 deleted events** is `backend/backup/2026-09-05T18-22-35Z/` (gitignored, 572 KB). Its contents were verified by
-  counting: 43 events, 150 links, 273 sources. **Do not delete it.** The dump produces multi-row `INSERT`, not `COPY`; mind that when
-  counting rows. **A restore has still never been tried** (`roles.sql` → `schema.sql` → `data.sql`); an untested backup is not a backup.
+- The 43 events deleted on 2026-09-06 survive as drafts in git (`git show a4f3511^:backend/content/drafts/<slug>.json`). The database dump
+  of that day is gone: `backend/backup/` is empty.
+- The nightly backup is an Actions artifact, kept 90 days. It holds the `public` schema only, because artifacts of a
+  public repository can be downloaded by anyone with a GitHub account; the admin account is recreated by script. A dump produces multi-row `INSERT`, not `COPY`; mind that when counting rows. **A
+  restore has never been tried** (`roles.sql` → `schema.sql` → `data.sql`); an untested backup is not a backup.
 - Box keywords are **English**: `note, tip, important, warning, caution, theory`. They have no Turkish form; the contents of the box are in
   the target language.
 - Writing SQL directly **bypasses** the app's cache; the fallback is 300 seconds. Publishing from the admin calls `updateTag` and takes
@@ -56,8 +59,6 @@
 
 ## Last session — 2026-12-21
 
-- The nightly Kyrgyz schedule was removed; the queue is empty.
-- **Production hardening**: Next.js 16.3.4 had critical advisories and is now 16.5.3; security headers; Commons images are resized (Einstein
-  page 15.5 MB → ~1 MB on a phone); duplicate covers, admin texts in visitor pages and skipped heading levels are fixed. A local database
-  dump was removed from the repository; it remains in git history and holds only local test data.
-- **The repository was translated into English** (ADR-041) and the documents were renamed.
+- Live: Next.js 16.5.3, security headers, resized Commons images, the repository in English, no nightly Kyrgyz run.
+- Cleanup: finished history cut from the docs, unused files deleted, Actions and dev dependencies updated. `web/.env.example` was ignored by
+  git, so a fresh clone did not have it; it is tracked now.

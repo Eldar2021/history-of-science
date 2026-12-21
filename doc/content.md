@@ -1,24 +1,22 @@
 # Content strategy
 
-The technology is finished in three months; the content goes on for the life of the project. This document is the
-system for producing content sustainably and accurately. The production list is `backend/content/top100.json`; the next
-event is worked out from the database (see the end).
+The system for producing content sustainably and accurately.
 
 ## Eras
 
 The timeline is divided into 8 eras. The boundaries are debatable; they were chosen for the narrative, and the era page
 says so openly.
 
-| #   | Slug            | Range             | Name                                      | Theme                                                                              |
-| --- | --------------- | ----------------- | ----------------------------------------- | ---------------------------------------------------------------------------------- |
-| 1   | `ancient`       | 600 BCE – 500 CE  | The Ancient World                         | Nature instead of gods: for the first time, someone asked "why?"                   |
-| 2   | `golden-age`    | 500 – 1400        | The Islamic Golden Age and the Middle Ages | From Baghdad to Samarkand: knowledge was preserved, multiplied and measured       |
-| 3   | `revolution`    | 1400 – 1700       | Renaissance and the Scientific Revolution | The Earth left the center; experiment defeated the book                            |
-| 4   | `enlightenment` | 1700 – 1800       | The Enlightenment                         | Classification, measurement, electricity: nature began to be read like a machine   |
-| 5   | `industrial`    | 1800 – 1900       | The Nineteenth Century                    | Energy, evolution, germs, electromagnetism: the foundations of the modern world    |
-| 6   | `modern`        | 1900 – 1945       | The Age of Modern Physics                 | The atom was split, spacetime was bent, certainty ended                            |
-| 7   | `information`   | 1945 – 2000       | The Information Age                       | Transistor, DNA, space, the internet: science became everyday life                 |
-| 8   | `today`         | 2000 – today      | Today                                     | Genome, Higgs, gravitational waves, AI: the story continues                        |
+| #   | Slug            | Range            | Name                                       | Theme                                                                            |
+| --- | --------------- | ---------------- | ------------------------------------------ | -------------------------------------------------------------------------------- |
+| 1   | `ancient`       | 600 BCE – 500 CE | The Ancient World                          | Nature instead of gods: for the first time, someone asked "why?"                 |
+| 2   | `golden-age`    | 500 – 1400       | The Islamic Golden Age and the Middle Ages | From Baghdad to Samarkand: knowledge was preserved, multiplied and measured      |
+| 3   | `revolution`    | 1400 – 1700      | Renaissance and the Scientific Revolution  | The Earth left the center; experiment defeated the book                          |
+| 4   | `enlightenment` | 1700 – 1800      | The Enlightenment                          | Classification, measurement, electricity: nature began to be read like a machine |
+| 5   | `industrial`    | 1800 – 1900      | The Nineteenth Century                     | Energy, evolution, germs, electromagnetism: the foundations of the modern world  |
+| 6   | `modern`        | 1900 – 1945      | The Age of Modern Physics                  | The atom was split, spacetime was bent, certainty ended                          |
+| 7   | `information`   | 1945 – 2000      | The Information Age                        | Transistor, DNA, space, the internet: science became everyday life               |
+| 8   | `today`         | 2000 – today     | Today                                      | Genome, Higgs, gravitational waves, AI: the story continues                      |
 
 ## Disciplines
 
@@ -60,13 +58,13 @@ Cover image: cover of the first edition of the Principia, Wikimedia Commons, pub
 
 The body is full Markdown. These are not decoration; when the subject calls for them they are **expected**:
 
-| Tool             | Syntax                                              | When                                          |
-| ---------------- | --------------------------------------------------- | --------------------------------------------- |
-| Credited image   | `![alt](url "Author · Licence · https://source")`    | Manuscript, first edition, instrument, portrait, diagram |
-| Video            | A YouTube address alone on a line                    | When a genuinely good documentary/lecture exists |
-| Box              | `> [!NOTE]` `> [!TIP]` `> [!IMPORTANT]` `> [!WARNING]` `> [!CAUTION]` `> [!THEORY]` | Side notes; "this theory means that". **The keyword is English**, the contents are in the target language |
-| Formula          | `$...$`                                              | **Exception.** When words are not enough, with an explanation |
-| Table, list      | GFM                                                  | Comparison, measurement, chronology            |
+| Tool           | Syntax                                                                              | When                                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Credited image | `![alt](url "Author · Licence · https://source")`                                   | Manuscript, first edition, instrument, portrait, diagram                                                  |
+| Video          | A YouTube address alone on a line                                                   | When a genuinely good documentary/lecture exists                                                          |
+| Box            | `> [!NOTE]` `> [!TIP]` `> [!IMPORTANT]` `> [!WARNING]` `> [!CAUTION]` `> [!THEORY]` | Side notes; "this theory means that". **The keyword is English**, the contents are in the target language |
+| Formula        | `$...$`                                                                             | **Exception.** When words are not enough, with an explanation                                             |
+| Table, list    | GFM                                                                                 | Comparison, measurement, chronology                                                                       |
 
 **Licences are never guessed.** An image's licence is read from the Wikimedia Commons API; a model saying "public
 domain" is not accepted. A licence is a legal claim. An image without credit does not go into the body.
@@ -122,28 +120,14 @@ and drawings are mostly public domain; NASA/ESA images are usually free, but che
 published: it gets a generated card in the colour of its discipline with the year in large type. No event waits for an
 image.
 
-## Production pace
+## Producing an event
 
-The 100-event list was finished on 2026-11-28 and the nightly schedule was removed. The pipeline now runs only by hand
-("Content pipeline" → Run workflow in Actions, `backend/scripts/pipeline/run.sh`, or `/com_pipeline` in a session): it
-takes one event from the list, researches it, writes it in four languages and sets `status='review'`. The decision to
-publish is the user's. The pipeline's instructions are in `backend/scripts/pipeline/prompts/run.md`: the rules of this
-document are applied there, and the two change together. The pipeline stops by itself while ten events are waiting in
-review (ADR-014).
+The list of 100 is finished, so the pipeline runs only by hand: "Content pipeline" → Run workflow in Actions,
+`backend/scripts/pipeline/run.sh`, or `/com_pipeline` in a session. It takes one event, researches it, writes it in four languages
+and sets `status='review'`; the decision to publish is the user's (ADR-014). Its instructions are in
+`backend/scripts/pipeline/prompts/run.md`: they apply the rules of this document, and the two change together.
 
----
-
-## Events to write
-
-The list is no longer in this document but in **`backend/content/top100.json`**: the pipeline reads it, and we do not keep
-two copies. The next event is "the lowest `rank` in the list with no counterpart in the database yet"; there is no cursor
-file, so two runs do not overwrite each other.
-
-- **`rank`** = production order. **`importance`** = the event's weight on the timeline. They are not the same thing.
-- The order follows importance, but each importance tier is spread over the eras: the first 9 events touch all 8 eras, so
-  the site never looks half finished.
-- `importance` is scored on a **global** scale. The old scores were relative to the era; ranking 135 candidates with them
-  left no room for a single "3", and the ones cut were exactly Hypatia, al-Farabi, Omar Khayyam, Noether, Bell Burnell and
-  Zhang Heng. Those six are in the list: they are the reason this site exists.
-- When the list is finished the pipeline writes nothing and asks whether to extend it. The extension order is
-  **`backend/content/extension-queue.json`** (the 35 candidates that did not make the top 100).
+- `backend/content/top100.json` is the list; how `rank` and `importance` work is in ADR-036. `importance` is scored on a global scale:
+  scored within each era, the list lost Hypatia, al-Farabi, Omar Khayyam, Noether, Bell Burnell and Zhang Heng, who are the reason this
+  site exists.
+- `backend/content/extension-queue.json` holds the 35 candidates that did not make it. Extending the list is the user's decision.

@@ -44,7 +44,7 @@ writing**, and that can be prevented.
 - [ ] **Q5 Corrections page.** Every error corrected after publication is listed publicly (`/corrections`, four languages).
       Principle 4; it also rewards readers for reporting errors.
 - [ ] **Q6 Kyrgyz.** All 100 texts have been rewritten (ADR-040). What remains: 21 `check` terms and a Kyrgyz reader (S13,
-      brought forward). The audit also found spelling mistakes in the old Kyrgyz bodies ("Тихо Браненин"). No translation is
+      brought forward). No translation is
       `reviewed`.
 
 **Measure**: audit 5 events written after Q1+Q2 independently, as in Q3. Target: fewer than one concrete error per 2,000 words.
@@ -101,7 +101,7 @@ least 20 events; the canvas on desktop with Z0-Z2; Lighthouse 90/95/95; a real d
 ## Operations debt
 
 - [ ] **Restore the backup** (R10): into an empty project, `roles → schema → data`. Never tried.
-- [ ] Actions Node 20 warning: `checkout`, `setup-node`, `upload-artifact` v4 → current versions.
+- [ ] Dev-only advisories (vite, cross-spawn and others; production has none): `npm audit fix` crashes with `edgesOut`, an npm bug.
 - [ ] Write the expiry date of `CLAUDE_CODE_OAUTH_TOKEN` in `architecture.md`; when it expires, pipeline runs fail (R9).
 
 ## Scope-cutting rule

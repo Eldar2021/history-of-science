@@ -26,7 +26,6 @@ Vision and product principles are in the root `README.md`. `doc/` is working mem
 - `backend/supabase/`: migrations and seed. `backend/scripts/`: admin creation, RLS proof, draft → SQL, backup.
   `backend/scripts/pipeline/`: content pipeline (ADR-039). `backend/content/drafts/`: event drafts (JSON).
 - `.github/workflows/`: CI on every PR (check + e2e), nightly database backup.
-- `mobile/`: Flutter, later. Empty.
 
 ## Rules
 

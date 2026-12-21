@@ -20,15 +20,14 @@ in the code.
   that liven up the story (a child's age, the "it was demolished" legend, production tonnage, "there were no
   detectors at all"). Both the pipeline's own fact-checker step and the human approval missed them, and each error
   is copied into all four languages. Plan: Phase Q.
-- **R3 Kyrgyz translation quality. It happened.** On 2026-12-10 the user could not read the Kyrgyz: the texts had
-  been carried over from English sentence by sentence. All 100 were rewritten (ADR-040, 2026-12-20). Claude's
-  Kyrgyz is still limited, so a Kyrgyz reader (S13) is still needed.
+- **R3 Kyrgyz translation quality.** All 100 texts were rewritten (ADR-040), but Claude's Kyrgyz is still limited and no
+  Kyrgyz reader (S13) has checked them.
 - **R9 The pipeline's quota and token.** The money risk ended with ADR-039 (subscription, not the metered API). Two
   things remain: runs eat into the Max quota (the Kyrgyz pipeline uses 10 Opus sessions per run; if the quota is
   too small, lower `KY_BATCH_SIZE`), and when `CLAUDE_CODE_OAUTH_TOKEN` expires a run fails with an
   "authentication" error. Renew it with `claude setup-token`; nothing else breaks.
 - **R10 Losing the database.** The free tier has no PITR. The nightly backup is set up; on 2026-09-05 it was run by
-  hand and its artifact downloaded. **Remaining risk: a restore has never been tried.** An untested backup is not a
+  hand and its artifact downloaded. Artifacts expire after 90 days. **Remaining risk: a restore has never been tried.** An untested backup is not a
   backup; at the first opportunity load it into an empty project in the order `roles → schema → data`.
 - **R5 Scope creep.** New idea → Parked; reviewed once a month. No big feature besides the canvas.
 
