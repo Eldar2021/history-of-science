@@ -1,62 +1,68 @@
-# Uchkun (Учкун) — Bilim Tarihi Timeline
+# Uchkun (Учкун) — A Timeline of the History of Science
 
-Dört dilli (en, ru, ky, tr) bilim tarihi sitesi: ana sayfa bir küre + zaman şeridi, olay sayfaları,
-`/admin`. Kullanıcı (Eldiiar) bilim insanı değil; Türkçe/Kırgızca yazar. **Kullanıcıyla Türkçe konuş.**
-Kod, commit mesajları ve kod yorumları İngilizce.
+A history-of-science site in four languages (en, ru, ky, tr): the home page is a globe + timeline strip,
+then event pages and `/admin`. The user (Eldiiar) is not a scientist and writes in Turkish/Kyrgyz.
+**Talk to the user in Turkish.** Everything in the repository is in English: code, comments, commit messages
+and documentation. The exceptions are site texts and content in the other three languages.
 
-**Her oturumun başında `/com_read_doc`** (STATUS + git). Diğer dokümanları işe göre aç:
+**Start every session with `/com_read_doc`** (STATUS + git). Open the other documents as the work needs them:
 
-| Dosya                 | Ne zaman                                             |
-| --------------------- | ---------------------------------------------------- |
-| `doc/STATUS.md`       | Her oturum: neredeyiz, ne bekliyor, son oturum       |
-| `doc/icerik.md`       | Olay yazarken: çağlar, şablon, ses tonu, kalan liste |
-| `doc/mimari.md`       | Kod yazarken: şema, RLS, önbellek, küre, tuzaklar    |
-| `doc/i18n.md`         | Dil işi: yıl tablosu, Kırgızca, çeviri hattı         |
-| `doc/yol-haritasi.md` | Faza başlarken                                       |
-| `doc/kararlar.md`     | Bir kararı sorgularken                               |
-| `doc/riskler.md`      | Açık sorular, park edilmiş fikirler                  |
+| File                  | When                                                      |
+| --------------------- | --------------------------------------------------------- |
+| `doc/STATUS.md`       | Every session: where we are, what is waiting, last session |
+| `doc/content.md`      | Writing events: eras, template, voice, remaining list     |
+| `doc/architecture.md` | Writing code: schema, RLS, cache, globe, pitfalls         |
+| `doc/i18n.md`         | Language work: year table, Kyrgyz, translation pipeline   |
+| `doc/roadmap.md`      | Starting a phase                                          |
+| `doc/decisions.md`    | Questioning a decision                                    |
+| `doc/risks.md`        | Open questions, parked ideas                              |
 
-Vizyon ve ürün ilkeleri kök `README.md`'de. `doc/` çalışan hafızadır, arşiv değil: **biten iş
-dokümandan silinir**; geçmişin cevabı `git log`.
+Vision and product principles are in the root `README.md`. `doc/` is working memory, not an archive:
+**finished work is deleted from the docs**; the past is answered by `git log`.
 
-## Yapı
+## Layout
 
 - `web/`: Next.js 16 App Router, TypeScript, Tailwind v4, next-intl. Site (`/[locale]`) + admin (`/admin`).
-- `backend/supabase/`: migration'lar ve seed. `backend/scripts/`: admin oluşturma, RLS kanıtı,
-  taslak → SQL, yedek. `backend/scripts/pipeline/`: gece içerik hattı (ADR-039). `backend/content/drafts/`: olay taslakları (JSON).
-- `.github/workflows/`: her PR'da CI (check + e2e), her gece veritabanı yedeği.
-- `mobile/`: Flutter, sonra. Boş.
+- `backend/supabase/`: migrations and seed. `backend/scripts/`: admin creation, RLS proof, draft → SQL, backup.
+  `backend/scripts/pipeline/`: content pipeline (ADR-039). `backend/content/drafts/`: event drafts (JSON).
+- `.github/workflows/`: CI on every PR (check + e2e), nightly database backup.
+- `mobile/`: Flutter, later. Empty.
 
-## Kurallar
+## Rules
 
-- Şema değişikliği = yeni migration (`backend/supabase/migrations/NNNN_*.sql`) + `npm run gen:types` (web).
-- Yıl formatlama sadece `web/lib/i18n/formatYear.ts`; yer metni sadece `formatPlace.ts`. Negatif yıl = MÖ,
-  sıfır yılı yok. Yer belirsizliği veride enum (`place_precision`), sözcük UI'dan; `place_name` çıplak ad.
-- Zaman ölçeği tek fonksiyon `web/lib/timeline/xScale.ts`; zaman şeridi ve ileride Keşfet kanvası paylaşır.
-- UI metni `web/messages/{locale}.json`; içerik veritabanında. Kodda sabit kullanıcı metni yok.
-  Yeni admin ekranı dört dilde eklenir.
-- Taslak (`draft`) ve onay bekleyen (`review`) içerik RLS ile gizli; frontend'deki `status` filtresi ikinci kilit.
-- `published` yazan her kod insan eylemine bağlı olmalı; içerik hattı yalnızca `status='review'` yazar.
-- Tasarım token'ları `web/app/globals.css`, tek tema (koyu). Fontlar Onest + Literata; her yeni font
-  `Ңөү` **ve** `değil Çağı` ile görsel olarak test edilir.
-- Türkçe büyük harf: `toUpperCase()` yasak; `toLocaleUpperCase('tr')` ya da hiç.
-- Görsel eklenirken atıf + lisans + kaynak URL zorunlu.
-- Commit: `type(scope): summary` İngilizce. Feature branch → PR → merge; `main` = üretim.
-  CI (check + e2e) her PR'da çalışır; yeşil olmadan merge yok.
-- Yeni özellik veya şema değişikliğinde önce plan özeti, onay, sonra kod. Bug/stil için doğrudan.
-- İçerik doğrulama kullanıcının: Claude taslak yazar ve kaynak önerir, yayın kararı insan.
-- Her önemli karar `doc/kararlar.md`'ye ADR. Karar değişirse yeni ADR; eskisi silinir ya da "Geçersiz, bkz. ADR-N".
-  Koda tamamen gömülmüş ADR silinir.
+- Schema change = new migration (`backend/supabase/migrations/NNNN_*.sql`) + `npm run gen:types` (web).
+- Years are formatted only in `web/lib/i18n/formatYear.ts`, place text only in `formatPlace.ts`. Negative year =
+  BCE, there is no year zero. Place uncertainty is an enum in the data (`place_precision`) and its wording comes
+  from the UI; `place_name` is the bare name.
+- One time-scale function, `web/lib/timeline/xScale.ts`, shared by the strip and the future Explore canvas.
+- UI text lives in `web/messages/{locale}.json`, content in the database. No hard-coded user-facing text in code.
+  A new admin screen is added in all four languages.
+- Draft (`draft`) and pending (`review`) content is hidden by RLS; the `status` filter in the frontend is a
+  second lock.
+- Any code that writes `published` must be tied to a human action; the content pipeline only writes
+  `status='review'`.
+- Design tokens are in `web/app/globals.css`, one theme (dark). Fonts are Onest + Literata; every new font is
+  checked by eye with `Ңөү` **and** `değil Çağı`.
+- Turkish capitals: `toUpperCase()` is forbidden; use `toLocaleUpperCase('tr')` or nothing.
+- Every image needs attribution + licence + source URL.
+- Commits: `type(scope): summary` in English. Feature branch → PR → merge; `main` = production.
+  CI (check + e2e) runs on every PR; no merge until it is green.
+- For a new feature or schema change: plan summary first, then approval, then code. Bugs and styling: straight
+  to it.
+- Verifying content is the user's job: Claude drafts and suggests sources, a human decides to publish.
+- Every important decision gets an ADR in `doc/decisions.md`. If a decision changes, write a new ADR; the old one
+  is deleted or marked "Superseded, see ADR-N". An ADR fully embedded in the code is deleted.
 
-## Komutlar (web/ içinde)
+## Commands (inside web/)
 
-- `npm run dev` — site · `npm run check` — typecheck + lint + unit test
-- `npm run e2e` — Playwright (üretim build + yerel Supabase + kurulu Chrome; `e2e/`)
-- `npm run gen:types` — Supabase tipleri
-- `colima start` → `cd backend && supabase start` — yerel DB; `supabase db reset` — migration + seed baştan
+- `npm run dev` — site · `npm run check` — typecheck + lint + unit tests
+- `npm run e2e` — Playwright (production build + local Supabase + installed Chrome; `e2e/`)
+- `npm run gen:types` — Supabase types
+- `colima start` → `cd backend && supabase start` — local DB; `supabase db reset` — migrations + seed from scratch
 
-## Slash komutları (.claude/commands)
+## Slash commands (.claude/commands)
 
-`/com_read_doc` oturum başı · `/com_wrapup` oturum sonu (STATUS + commit) · `/com_event` olay taslağı ·
-`/com_adr` karar · `/com_migration` şema · `/com_check` kalite · `/com_i18n_check` dil kontrolü · `/com_pipeline` hattı elle koştur.
-Ajanlar (`.claude/agents/`): `content-writer`, `fact-checker`, `timeline-ux-reviewer`.
+`/com_read_doc` session start · `/com_wrapup` session end (STATUS + commit) · `/com_event` event draft ·
+`/com_adr` decision · `/com_migration` schema · `/com_check` quality · `/com_i18n_check` language check ·
+`/com_pipeline` run the pipeline by hand.
+Agents (`.claude/agents/`): `content-writer`, `fact-checker`, `timeline-ux-reviewer`.

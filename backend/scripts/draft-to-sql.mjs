@@ -60,7 +60,7 @@ function validate(d) {
   need(Number.isInteger(d.importance) && d.importance >= 1 && d.importance <= 5, "importance must be 1-5");
   need(d.disciplines?.length >= 1, "at least one discipline");
   for (const s of d.disciplines ?? []) need(DISCIPLINES.includes(s), `unknown discipline: ${s}`);
-  need((d.sources ?? []).length >= 2, "at least two sources (icerik.md)");
+  need((d.sources ?? []).length >= 2, "at least two sources (content.md)");
   need((d.sources ?? []).some((s) => s.kind === "encyclopedia"), "at least one encyclopedia source");
   // A target that is in neither queue can never link: it is a typo, not a link waiting for its event.
   for (const to of d.builds_on ?? [])

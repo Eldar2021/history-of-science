@@ -11,7 +11,7 @@ honestly — an empty slot next run costs nothing, a wrong event costs the reade
 
 ## 1. Read the contract
 
-- `doc/icerik.md` in full: eras, disciplines, the template, the body tools table, the voice rules,
+- `doc/content.md` in full: eras, disciplines, the template, the body tools table, the voice rules,
   the accuracy process, the Central Asia emphasis.
 - `CLAUDE.md` for the project rules.
 - `doc/i18n.md` only if a language question comes up.

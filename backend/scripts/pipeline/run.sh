@@ -50,10 +50,10 @@ QUEUE_STATE=$?
 set -e
 
 case "$QUEUE_STATE" in
-  3) MSG="$(field "$BRIEF" message)"; echo "$MSG"; notify "📚 Uchkun: liste bitti. $MSG"; exit 0 ;;
+  3) MSG="$(field "$BRIEF" message)"; echo "$MSG"; notify "📚 Uchkun: the list is finished. $MSG"; exit 0 ;;
   4) MSG="$(field "$BRIEF" message)"; echo "$MSG"; notify "⏸ Uchkun: $MSG"; exit 0 ;;
   0) : ;;
-  *) echo "could not read the queue; see the error above" >&2; notify "⚠️ Uchkun: kuyruk okunamadı."; exit 1 ;;
+  *) echo "could not read the queue; see the error above" >&2; notify "⚠️ Uchkun: the queue could not be read."; exit 1 ;;
 esac
 
 SLUG="$(field "$BRIEF" slug)"
@@ -88,7 +88,7 @@ set -e
 
 if [ "$RUN_STATE" != 0 ]; then
   echo "$OUT" >&2
-  notify "⚠️ Uchkun: $SLUG yazılamadı (claude çıkış kodu $RUN_STATE). Slot boş kaldı, sonraki koşu yine dener."
+  notify "⚠️ Uchkun: $SLUG could not be written (claude exit code $RUN_STATE). The slot stays empty; the next run tries again."
   exit "$RUN_STATE"
 fi
 
@@ -107,11 +107,11 @@ if [ "$STATUS" = "review" ]; then
   # target has arrived since, only appear when the whole directory is passed through again.
   bash backend/scripts/pipeline/load.sh --links-only backend/content/drafts \
     || echo "warning: the link pass failed; the event itself is in review" >&2
-  notify "✅ Uchkun: yeni olay incelemede — $SLUG (sıra $RANK)
+  notify "✅ Uchkun: new event in review — $SLUG (rank $RANK)
 
 $REPORT"
 else
-  notify "⚠️ Uchkun: $SLUG koşusu bitti ama veritabanında durumu '$STATUS'. Rapor:
+  notify "⚠️ Uchkun: the run for $SLUG ended but its status in the database is '$STATUS'. Report:
 
 $REPORT"
   exit 1

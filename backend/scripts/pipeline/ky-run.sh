@@ -61,7 +61,7 @@ if [ "${#SLUGS[@]}" = 0 ]; then
   esac
   # shellcheck disable=SC2207
   SLUGS=($(node -e 'console.log(JSON.parse(process.argv[1]).slugs.join(" "))' "$NEXT"))
-  QUEUE_NOTE="$(node -e 'const j=JSON.parse(process.argv[1]); console.log(`Kuyrukta bu partiden önce ${j.remaining} olay vardı; ${j.pending} olay başka PR'"'"'larda bekliyor.`)' "$NEXT")"
+  QUEUE_NOTE="$(node -e 'const j=JSON.parse(process.argv[1]); console.log(`Before this batch the queue held ${j.remaining} events; ${j.pending} are waiting in other PRs.`)' "$NEXT")"
 fi
 
 echo "events: ${SLUGS[*]}"
@@ -82,7 +82,7 @@ for SLUG in "${SLUGS[@]}"; do
   SRC="$WORK/$SLUG.source.json"
   OUT="$WORK/$SLUG.ky.json"
   if ! node backend/scripts/pipeline/ky-queue.mjs source "$SLUG" ${FROM_DRAFT[@]+"${FROM_DRAFT[@]}"} > "$SRC"; then
-    FAILED+=("$SLUG (kaynak okunamadı)")
+    FAILED+=("$SLUG (source could not be read)")
     continue
   fi
 
@@ -103,16 +103,16 @@ for SLUG in "${SLUGS[@]}"; do
   # The model's word is not the check: render again here, from its JSON, and trust only that.
   if [ "$RUN_STATE" = 0 ] && [ -f "$OUT" ] && node backend/scripts/pipeline/ky-file.mjs render "$SRC" "$OUT" >/dev/null; then
     DONE+=("$SLUG")
-    printf '### %s\n\n%s\n\n' "$SLUG" "${NOTE:-(rapor yok)}" >> "$REPORT"
+    printf '### %s\n\n%s\n\n' "$SLUG" "${NOTE:-(no report)}" >> "$REPORT"
   else
-    FAILED+=("$SLUG (claude çıkış $RUN_STATE)")
+    FAILED+=("$SLUG (claude exit $RUN_STATE)")
     echo "$NOTE" >&2
   fi
 done
 
 {
-  printf '\n---\n\n**Yazılan:** %s / %s' "${#DONE[@]}" "${#SLUGS[@]}"
-  if [ "${#FAILED[@]}" -gt 0 ]; then printf ' · **Olmayan:** %s (sıradaki koşu yine dener)' "${FAILED[*]}"; fi
+  printf '\n---\n\n**Written:** %s / %s' "${#DONE[@]}" "${#SLUGS[@]}"
+  if [ "${#FAILED[@]}" -gt 0 ]; then printf ' · **Not written:** %s (the next run tries again)' "${FAILED[*]}"; fi
   printf '\n\n%s\n' "$QUEUE_NOTE"
 } >> "$REPORT"
 

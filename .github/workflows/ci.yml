@@ -1,6 +1,6 @@
 name: CI
 
-# main is production (doc/mimari.md), so nothing reaches it without these two jobs passing.
+# main is production (doc/architecture.md), so nothing reaches it without these two jobs passing.
 on:
   pull_request:
   push:

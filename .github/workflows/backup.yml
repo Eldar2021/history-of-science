@@ -1,6 +1,6 @@
 name: Backup
 
-# Supabase's free tier has no point-in-time recovery, and the content is the project (doc/riskler.md R10).
+# Supabase's free tier has no point-in-time recovery, and the content is the project (doc/risks.md R10).
 # A nightly dump of schema and data, kept as a workflow artifact.
 # Needs the repository secret SUPABASE_DB_URL. Take the **Session pooler** string (port 5432), not the
 # direct one the dashboard shows first: db.<ref>.supabase.co resolves to IPv6 only and a GitHub runner

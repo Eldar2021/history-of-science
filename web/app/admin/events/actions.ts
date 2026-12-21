@@ -136,7 +136,7 @@ export async function saveEvent(prev: SaveState, formData: FormData): Promise<Sa
     if (error) return fail("saveFailed");
   }
 
-  // doc/mimari.md: save → tags expire → the next visitor gets the fresh page. updateTag expires immediately.
+  // doc/architecture.md: save → tags expire → the next visitor gets the fresh page. updateTag expires immediately.
   updateTag(TIMELINE_TAG);
   updateTag(eventTag(parsed.slug));
   if (previousSlug && previousSlug !== parsed.slug) updateTag(eventTag(previousSlug));

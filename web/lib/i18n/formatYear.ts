@@ -3,7 +3,7 @@
  * year: integer, negative = BCE, there is no year 0.
  *
  * The approximation marker is a whole word ("around"), never an abbreviation:
- * the reader is a curious non-scientist, and "c." reads as noise (doc/icerik.md voice).
+ * the reader is a curious non-scientist, and "c." reads as noise (doc/content.md voice).
  * The era marker stays short so the year keeps its size, and carries an
  * expansion (eraNote) that the UI shows as a tooltip and as a one-line legend.
  */

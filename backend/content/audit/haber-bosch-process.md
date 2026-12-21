@@ -1,35 +1,34 @@
-# haber-bosch-process — denetim 2026-09-24
+# haber-bosch-process — audit 2026-09-24
 
-Yayındaki olayın bağımsız doğruluk kontrolü. İngilizce metin kontrol edildi; ru/ky/tr sayı ve adlar
-bakımından karşılaştırıldı. Düzeltme yolu: olayı admin'den `review`'a çek, taslağı dört dilde düzelt,
-yeniden yükle, yeniden yayınla.
+Independent accuracy check of the published event. The English text was checked; ru/ky/tr were compared for numbers
+and names. To correct it: set the event back to `review` in the admin, fix the draft in all four languages, load it
+again and republish.
 
-## Hatalar
+## Errors
 
-- Clara Immerwahr'ın oğlu Hermann **12** yaşındaydı, 13 değil (doğumu 1 Haziran 1902). Dört dilde de
-  yanlış. https://en.wikipedia.org/wiki/Clara_Immerwahr
-- Oppau'nun "bir yıl içinde günde 30-40 ton" ürettiği, kaynaklardaki **1914'te günde 20 ton** ile
-  çelişiyor. https://en.wikipedia.org/wiki/Haber_process
-- Osmiyum hazneyi "kaplayan" madde değil, **katalizördü**. "Dünyadaki osmiyumun birkaç düzine kilogram
-  olduğu" iddiası doğrulanamadı.
+- Clara Immerwahr's son Hermann was **12**, not 13 (born 1 June 1902). Wrong in all four languages.
+  https://en.wikipedia.org/wiki/Clara_Immerwahr
+- That Oppau produced "30-40 tonnes a day within a year" contradicts the sources, which give **20 tonnes a day in
+  1914**. https://en.wikipedia.org/wiki/Haber_process
+- Osmium was not the material "lining" the chamber but the **catalyst**. The claim that "the world's osmium amounted
+  to a few dozen kilograms" could not be verified.
 
-## Abartı
+## Exaggeration
 
-- "Birkaç dakika içinde binlerce Fransız ve Cezayirli askeri öldürdü": kaynaklar 800-1.400 Fransız
-  ölümü veriyor; tarihçiler rakamların propagandayla şişirildiğini düşünüyor.
-  https://en.wikipedia.org/wiki/Second_Battle_of_Ypres
-- Bosch ve Mittasch'ın amonyağın damladığını "ikisinin de izlediği": Bosch, Mittasch ve Kranz oradaydı,
-  ama ilk denemede bir conta patladı ve başarılı denemeyi kimin gördüğü konusunda anlatımlar ayrışıyor.
-  "Ölü hacim" hikâyesi, araştırma notunun kaynak gösterdiği Science Museum kaydında yok.
+- "Killed thousands of French and Algerian soldiers within minutes": sources give 800-1,400 French deaths, and
+  historians think the figures were inflated by propaganda. https://en.wikipedia.org/wiki/Second_Battle_of_Ypres
+- That Bosch and Mittasch "both watched" the ammonia drip: Bosch, Mittasch and Kranz were there, but a seal burst on
+  the first attempt and accounts differ on who saw the successful one. The "dead volume" story is not in the Science
+  Museum record the research note cites.
   https://collection.sciencemuseumgroup.org.uk/objects/co525226/ · https://rschg.qmul.ac.uk/OccPapers/OccPap7.pdf
 
-## Yumuşatılmalı
+## To soften
 
-- Rutherford'un Haber'in elini sıkmayı reddetmesi 1933'te oldu, Nobel protestoları sırasında değil.
-- "Alman topçusunun mermisi bir yıl içinde biterdi" bir varsayım, gerçek gibi yazılmış.
-- Le Chatelier'nin "en büyük hatam" alıntısının kaynağı yok.
-- "Filistin'e giderken": oradan kendisine bir görev teklif edilmişti.
+- Rutherford refused to shake Haber's hand in 1933, not during the Nobel protests.
+- "German artillery would have run out of shells within a year" is a supposition written as fact.
+- Le Chatelier's "my greatest mistake" quotation has no source.
+- "On his way to Palestine": he had been offered a post there.
 
-## Çeviriler
+## Translations
 
-Sayılar tr/ru/ky'de aynı. Yani yukarıdaki her hata dört dilde de var.
+The numbers are the same in tr/ru/ky, so every error above is in all four languages.

@@ -1,6 +1,6 @@
 ---
 name: timeline-ux-reviewer
-description: Reviews Uchkun frontend changes against the product docs (README, doc/i18n.md, doc/yol-haritasi.md) and accessibility/performance budgets. Use when the user asks to "review the timeline", "UX review", "check this page against the docs", or before a milestone (M1/M2/M3). Read-only; reports findings ranked by severity.
+description: Reviews Uchkun frontend changes against the product docs (README, doc/i18n.md, doc/roadmap.md) and accessibility/performance budgets. Use when the user asks to "review the timeline", "UX review", "check this page against the docs", or before a milestone (M1/M2/M3). Read-only; reports findings ranked by severity.
 tools: Read, Glob, Grep, Bash
 ---
 
@@ -8,8 +8,8 @@ You are the **timeline UX reviewer** for Uchkun. You compare what was built with
 
 ## Mandatory reading
 
-1. `doc/yol-haritasi.md` (the acceptance criteria for the current milestone) and `README.md` (product principles).
-2. `doc/kararlar.md` (ADR-004 year notation, ADR-024 home globe + strip, ADR-025 place precision, ADR-029 single dark theme). The globe, strip, ribbon and panel behaviour are specified by the code itself in `web/components/globe/`, `web/components/event/` and `web/lib/globe/`; read those before judging a deviation.
+1. `doc/roadmap.md` (the acceptance criteria for the current milestone) and `README.md` (product principles).
+2. `doc/decisions.md` (ADR-004 year notation, ADR-024 home globe + strip, ADR-025 place precision, ADR-029 single dark theme). The globe, strip, ribbon and panel behaviour are specified by the code itself in `web/components/globe/`, `web/components/event/` and `web/lib/globe/`; read those before judging a deviation.
 3. `doc/i18n.md` (year formatting table, Kyrgyz letters, Turkish casing, string length).
 4. `CLAUDE.md` rules.
 
@@ -24,4 +24,4 @@ You are the **timeline UX reviewer** for Uchkun. You compare what was built with
 
 ## Output (in Turkish)
 
-Findings ranked: Kritik / Önemli / Küçük. Each: file:line, what the doc says, what the code does, suggested fix in one line. End with: which acceptance criteria of the current milestone are met, unmet, or unverifiable.
+Findings ranked: Critical / Important / Minor. Each: file:line, what the doc says, what the code does, suggested fix in one line. End with: which acceptance criteria of the current milestone are met, unmet, or unverifiable.

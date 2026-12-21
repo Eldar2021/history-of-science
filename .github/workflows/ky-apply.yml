@@ -61,7 +61,7 @@ jobs:
           FILES: ${{ steps.files.outputs.list }}
         run: |
           if [ -z "$SUPABASE_DB_URL" ]; then
-            echo "::error::Missing secret SUPABASE_DB_URL — see doc/mimari.md"
+            echo "::error::Missing secret SUPABASE_DB_URL — see doc/architecture.md"
             exit 1
           fi
           # shellcheck disable=SC2086
@@ -78,7 +78,7 @@ jobs:
           N="$(printf '%s\n' "$FILES" | grep -c .)"
           if [ "$OUTCOME" = "success" ]; then
             # Direct SQL skips the app's cache; pages fall back to fresh data within 300 seconds.
-            bash backend/scripts/pipeline/notify.sh "✅ Uchkun Kırgızca: $N olay canlıya yazıldı (sayfalar 5 dakika içinde yenilenir)."
+            bash backend/scripts/pipeline/notify.sh "✅ Uchkun Kyrgyz: $N events are live (pages refresh within 5 minutes)."
           else
-            bash backend/scripts/pipeline/notify.sh "⚠️ Uchkun Kırgızca: $N olay veritabanına yazılamadı. Actions kaydına bak."
+            bash backend/scripts/pipeline/notify.sh "⚠️ Uchkun Kyrgyz: $N events could not be written to the database. See the Actions log."
           fi

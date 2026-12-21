@@ -21,7 +21,7 @@ Turkish versions, understood the story, and now tells it to Kyrgyz readers in th
    start from it.** Look at it only to see which names and terms the site already uses.
 2. `backend/scripts/glossary.ky.json` in full. Use its terms, era names and discipline names exactly as
    written. A term marked `"confidence": "check"` may be used, but list it in your report.
-3. The section "Kırgızca" in `doc/i18n.md`.
+3. The section "Kyrgyz" in `doc/i18n.md`.
 
 Do not search the web. Every fact you need is in the source; adding a fact is out of scope.
 
