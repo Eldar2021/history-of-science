@@ -5,8 +5,7 @@
 
 ## Şu an
 
-- **Faz**: M1 bitti (100 olay yazıldı, 2026-12-10'da canlı sitemap'te **98 yayında**; kalan 2 muhtemelen
-  incelemede). Şimdi **Faz Q (doğruluk)**.
+- **Faz**: M1 bitti: **100 olay yayında**. Şimdi **Faz Q (doğruluk)**.
 - **Kırgızca** (ADR-040): 100 olayın hepsi yeniden yazıldı ve merge edildi (2026-12-20). Hat artık yalnızca
   elle çalışır.
 - **Olay yazma hattı** (ADR-039): 100'lük liste 2026-11-28'de bitti; gece zamanlaması kaldırıldı, yalnızca
@@ -20,7 +19,7 @@
 
 1. **Sitede kırık olanlar** (`yol-haritasi.md` "Şimdi"): önce 15 MB'lık Commons görselleri, sonra
    bağlantılı yıllarda kaybolan "yaklaşık" (migration ister).
-2. **Faz Q3**: yayındaki 98 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
+2. **Faz Q3**: yayındaki 100 olayın denetimi; ilk yedi hata elimizde (Uluğ Bey, Haber-Bosch, Rutherford).
    Q1/Q2 (iddia defteri, bağımsız doğrulayıcı) yalnızca liste uzatılırsa gerekir; Q3'ün doğrulayıcısı Q2.
 
 ## Kullanıcıdan bekleyen
