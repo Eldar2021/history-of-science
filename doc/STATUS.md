@@ -17,13 +17,16 @@
 ## Open work
 
 1. **"Around" is lost on linked years** (`roadmap.md`, "Now"): needs a migration, so plan approval first.
-2. **Phase Q3**: audit of the 100 live events; we already have the first seven errors (Ulugh Beg, Haber-Bosch, Rutherford). Q1/Q2 (claim
-   ledger, independent verifier) are only needed if the list is extended; Q3's verifier is Q2.
+2. **Publish the audit corrections.** Phase Q3 is done: all 100 events were audited and 85 corrected in the repository, in four languages
+   (`backend/content/audit/`). The live site still has the old text. Merging `backend/content/ky/` publishes the Kyrgyz only
+   (`ky-apply.yml`), and `draft-to-sql.mjs` refuses published events, so en/tr/ru and seven data fields need a route of their own:
+   plan approval first. **Do not merge the corrections before it exists**, or the languages disagree.
+   Q1/Q2 (claim ledger, independent verifier) are only needed if the list is extended.
 
 ## Waiting on the user
 
 1. **Read the new Kyrgyz texts on the live site**: are they readable? A bad one can be rewritten through `slugs`.
-2. **Correct the seven errors in three events, or wait for Q3.** Findings are in `backend/content/audit/`.
+2. **Approve a way to publish the corrections** (open work 2). The pull request lists the Kyrgyz sentences a reader should check.
 3. **21 glossary entries with `"confidence": "check"`**, and a Kyrgyz reader (S13).
 4. Password reset has never been tried in production (it sends a real e-mail and changes the cloud admin password).
 5. **Licence**: the repository is public but has no `LICENSE` file, so nobody may legally reuse the code.
