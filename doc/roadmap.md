@@ -34,10 +34,9 @@ writing**, and that can be prevented.
       writer's context, only the draft and the claim ledger. When writer and checker are the same mind they share the same
       blindness, and today's fact-checker step runs in the writer's session. The report goes into the draft as a
       `verification` field; the same correction is applied to all four languages.
-- [ ] **Q3 Audit of the 100 live events.** The Q2 verifier on every event; findings in `backend/content/audit/<slug>.md`. To
-      correct one: set the event to `review` in the admin → the pipeline fixes and loads the draft → the user republishes (the
-      loader cannot touch published events, which is right). We already have the first seven errors: Ulugh Beg, Haber-Bosch,
-      Rutherford.
+- [ ] **Q3 Audit of the 100 live events.** Audited and corrected in the repository (findings in `backend/content/audit/<slug>.md`).
+      What remains is publishing: the loader cannot touch published events, which is right, and sending 85 events through
+      `review` by hand is too much, so it needs a route that a human starts and that writes all four languages together.
 - [ ] **Q4 Approval screen `/admin/review`** (brought forward from Phase B). The event, with the claim ledger and the verifier's
       "look at this" list beside it and clickable sources; Publish / Send back. The user is not a scientist; for their approval
       to mean something, the screen has to say what to look at.

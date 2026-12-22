@@ -32,3 +32,13 @@ again and republish.
 ## Translations
 
 The numbers are the same in tr/ru/ky, so every error above is in all four languages.
+
+## Corrected in the repository — 2026-12-22
+
+All four languages. Three findings above did not hold up when rechecked and were handled differently:
+
+- The Le Chatelier quotation has a source and stays. https://en.wikipedia.org/wiki/Henry_Louis_Le_Chatelier
+- "On his way to a research post in Palestine" is right: Haber accepted the post and died on the journey, so it stays.
+  https://en.wikipedia.org/wiki/Fritz_Haber
+- Output at Oppau: sources give 20 tonnes a day in 1914 and "up to 30" in 1913, so the text says "roughly 20–30".
+  https://en.wikipedia.org/wiki/Haber_process · https://en.wikipedia.org/wiki/History_of_the_Haber_process
