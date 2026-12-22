@@ -27,7 +27,10 @@
     "recenter": "Back to the place",
     "strip": "All events, oldest first",
     "expand": "Enlarge the cards",
-    "collapse": "Shrink the cards"
+    "collapse": "Shrink the cards",
+    "readStory": "Read the story",
+    "play": "Start the journey",
+    "pause": "Pause"
   },
   "about": {
     "title": "About Uchkun",
@@ -61,7 +64,8 @@
     "unknownYear": "?",
     "showOnGlobe": "Show it on the globe",
     "notTranslated": "Not yet in {locale}",
-    "machineTranslated": "Auto-translated"
+    "machineTranslated": "Auto-translated",
+    "thisEvent": "this event"
   },
   "content": {
     "alert": {

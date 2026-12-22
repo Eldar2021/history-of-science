@@ -10,8 +10,8 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
 export const COLORS = {
-  base: "#2e2b25",
-  elevated: "#3b372f",
+  base: "#0c0e15",
+  elevated: "#161a24",
   primary: "#f9f4ed",
   secondary: "#dcd3c4",
   muted: "#c0b6a5",

@@ -76,7 +76,7 @@ export function DetailPanel({ children, closeLabel, resizeLabel, labelledBy }: P
 
   return (
     <div className="fixed inset-0 z-20">
-      <button type="button" tabIndex={-1} aria-hidden onClick={close} className="absolute inset-0 bg-black/70 md:bg-black/45" />
+      <button type="button" tabIndex={-1} aria-hidden onClick={close} className="absolute inset-0 animate-veil-in bg-black/70 md:bg-black/45" />
       <div
         role="dialog"
         aria-modal="true"
@@ -131,7 +131,10 @@ export function DetailPanel({ children, closeLabel, resizeLabel, labelledBy }: P
             <span aria-hidden className="text-lg leading-none">×</span>
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto overscroll-y-contain px-5 pb-10 pt-1 md:px-6">{children}</div>
+        <div className="flex-1 overflow-y-auto overscroll-y-contain pb-10">
+          <div aria-hidden className="read-progress sticky top-0 z-10" />
+          <div className="px-5 pt-1 md:px-8">{children}</div>
+        </div>
       </div>
     </div>
   );

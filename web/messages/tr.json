@@ -27,7 +27,10 @@
     "recenter": "Yere geri dön",
     "strip": "Tüm olaylar, eskiden yeniye",
     "expand": "Kartları büyüt",
-    "collapse": "Kartları küçült"
+    "collapse": "Kartları küçült",
+    "readStory": "Hikâyeyi oku",
+    "play": "Yolculuğu başlat",
+    "pause": "Duraklat"
   },
   "about": {
     "title": "Uchkun hakkında",
@@ -61,7 +64,8 @@
     "unknownYear": "?",
     "showOnGlobe": "Küre üzerinde göster",
     "notTranslated": "Henüz {locale} değil",
-    "machineTranslated": "Otomatik çeviri"
+    "machineTranslated": "Otomatik çeviri",
+    "thisEvent": "bu olay"
   },
   "content": {
     "alert": {

@@ -5,11 +5,13 @@ import { layoutFor } from "@/lib/globe/layout";
 import { renderSphere, type Texture } from "@/lib/globe/sphere";
 import { createGlobeGl, type GlobeGl } from "@/lib/globe/webgl";
 import { circlePath, EARTH_RADIUS_KM, easeInOutCubic, greatCirclePath, interpolateCentre, project, type Centre } from "@/lib/globe/projection";
+import { arcHeight, BURST_MS, easeSpark, flightMs, pointOnPath, projectRaised } from "@/lib/globe/journey";
 import { PLACE_RADIUS_KM } from "@/lib/i18n/formatPlace";
 import type { GlobePlace } from "@/lib/globe/events";
 
 type Props = {
-  places: GlobePlace[];
+  /** `title` is what a mouse reads when it rests on a pin; everything else about it is in the strip. */
+  places: Array<GlobePlace & { title?: string }>;
   /** Index into `places` that must sit in the centre of the disc; -1 when nothing is being pointed at. */
   activeIndex: number;
   /**
@@ -20,11 +22,15 @@ type Props = {
   onSelect?: (index: number) => void;
   /** Change this to ask the globe to turn back to the active place after a hand-turn. */
   recenterKey?: number;
+  /** The reader has turned the active place away from the middle, so nothing there should beat. */
+  offCentre?: boolean;
   /** Called when the reader drags the active place away from the centre, and when it comes back. */
   onOffCentreChange?: (offCentre: boolean) => void;
   /** Label for assistive technology; the canvas itself carries no information. */
   ariaLabel?: string;
   className?: string;
+  /** Called when a hand takes hold of the globe, so that anything moving by itself can stop. */
+  onGrab?: () => void;
 };
 
 /**
@@ -59,13 +65,15 @@ function wantsSharperEarth(width: number, height: number, dpr: number): boolean 
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   if (nav.connection?.saveData) return false;
   if ((nav.deviceMemory ?? 8) < 4) return false;
-  const layout = layoutFor(width);
+  const layout = layoutFor(width, height);
   const diameter = 2 * Math.min(width, height) * layout.radiusScale * dpr;
   return diameter > HEMISPHERE_PIXELS_2048;
 }
 
 /** Stars per million pixels of stage. Enough to read as a sky, few enough to stay quiet. */
-const STAR_DENSITY = 190;
+const STAR_DENSITY = 420;
+/** The sky is painted taller than the stage by this much, so that tilting the globe can slide it. */
+const SKY_SLACK = 0.24;
 
 /** Fetch and decode a photograph; null if it never arrives. */
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -122,8 +130,10 @@ function paintStars(width: number, height: number, colour: string): HTMLCanvasEl
   for (let i = 0; i < count; i++) {
     const x = random() * width;
     const y = random() * height;
-    const r = 0.35 + random() * 0.85;
-    ctx.globalAlpha = 0.25 + random() * 0.65;
+    // Most stars are dust and a few are bright: an even sky looks like noise.
+    const magnitude = Math.pow(random(), 5);
+    const r = 0.35 + random() * 0.4 + magnitude * 0.9;
+    ctx.globalAlpha = 0.16 + random() * 0.4 + magnitude * 0.4;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
@@ -131,16 +141,48 @@ function paintStars(width: number, height: number, colour: string): HTMLCanvasEl
   ctx.globalAlpha = 1;
   return canvas;
 }
+
+/** A soft round light, painted once and then stamped wherever something glows. */
+function paintGlow(core: string, colour: string): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 96;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+  const g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+  g.addColorStop(0, core);
+  g.addColorStop(0.18, colour);
+  g.addColorStop(1, "transparent");
+  ctx.fillStyle = g;
+  ctx.globalAlpha = 0.45;
+  ctx.fillRect(0, 0, 96, 96);
+  ctx.globalAlpha = 1;
+  const inner = ctx.createRadialGradient(48, 48, 0, 48, 48, 22);
+  inner.addColorStop(0, core);
+  inner.addColorStop(1, "transparent");
+  ctx.fillStyle = inner;
+  ctx.fillRect(0, 0, 96, 96);
+  return canvas;
+}
+
+/** The spark on its way from the last discovery to this one (ADR-041). */
+type Flight = { path: Array<[number, number]>; height: number; startedAt: number; duration: number };
+/** How much of the way the tail of the spark covers. */
+const TAIL = 0.34;
+const EMBERS = 18;
+/** Legs of the road that still glow behind us. Older ones stay as a trace: a hundred bright lines are a tangle. */
+const WARM_LEGS = 9;
+
 /** No uncertainty circle is ever drawn smaller than this; below it the reader cannot see there is one. */
 const MIN_UNCERTAINTY_PX = 22;
 /** How far the active place may drift from the centre before the card stops claiming to point at it. */
 const OFF_CENTRE_PX = 40;
-const TURN_MS = 1100;
 
 type Palette = {
   sphere: string;
   sphereEdge: string;
   halo: string;
+  haloFar: string;
   star: string;
   accent: string;
   muted: string;
@@ -148,22 +190,29 @@ type Palette = {
   markerQuiet: string;
   markerOutline: string;
   trail: string;
+  ember: string;
+  unlit: string;
+  spark: string;
 };
 
 function readPalette(el: HTMLElement): Palette {
   const s = getComputedStyle(el);
   const v = (name: string, fallback: string) => s.getPropertyValue(name).trim() || fallback;
   return {
-    sphere: v("--globe-sphere", "#2e2b25"),
-    sphereEdge: v("--globe-sphere-edge", "#3b372f"),
+    sphere: v("--globe-sphere", "#2a2721"),
+    sphereEdge: v("--globe-sphere-edge", "#423d33"),
     halo: v("--globe-halo", "rgba(150, 180, 220, 0.10)"),
+    haloFar: v("--globe-halo-far", "rgba(112, 162, 255, 0.1)"),
     star: v("--globe-star", "rgba(255, 253, 245, 0.85)"),
     accent: v("--accent", "#f6a06b"),
     muted: v("--text-muted", "#c0b6a5"),
     marker: v("--globe-marker", "#ff4436"),
     markerQuiet: v("--globe-marker-quiet", "#d8483f"),
     markerOutline: v("--globe-marker-outline", "rgba(0, 0, 0, 0.6)"),
-    trail: v("--globe-trail", "rgba(255, 176, 150, 0.55)"),
+    trail: v("--globe-trail", "rgba(255, 190, 130, 0.75)"),
+    ember: v("--globe-ember", "#ffb765"),
+    unlit: v("--globe-unlit", "rgba(214, 224, 245, 0.75)"),
+    spark: v("--spark", "#ffd9a0"),
   };
 }
 
@@ -179,12 +228,14 @@ function readPalette(el: HTMLElement): Palette {
  * Both canvases are aria-hidden: everything they show is also in the DOM around them (the card,
  * the place name, the buttons). A reader who cannot see them loses nothing.
  */
-export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect, onOffCentreChange, ariaLabel, className }: Props) {
+export function Globe({ places, activeIndex, trailTo, recenterKey = 0, offCentre = false, onSelect, onOffCentreChange, onGrab, ariaLabel, className }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glCanvasRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0, dpr: 1 });
   const [hovered, setHovered] = useState<number | null>(null);
   const [dragging, setDragging] = useState(false);
+  /** The place is in the middle and nothing is moving: time for its heartbeat. */
+  const [settled, setSettled] = useState(false);
 
   const active = places[activeIndex];
   /** Null when nothing is being pointed at: an event with no single place has nowhere to aim. */
@@ -200,6 +251,11 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
   const camera = useRef<{ from: Centre; to: Centre; startedAt: number; duration: number; current: Centre }>({
     from: opening, to: opening, startedAt: 0, duration: 0, current: opening,
   });
+  const flightRef = useRef<Flight | null>(null);
+  /** Where the spark last came down, which is where the next flight leaves from. */
+  const landedRef = useRef<Centre | null>(null);
+  const glowRef = useRef<{ ember: HTMLCanvasElement; spark: HTMLCanvasElement; marker: HTMLCanvasElement } | null>(null);
+  const settledRef = useRef(false);
   const paletteRef = useRef<Palette | null>(null);
   /** Set while a finger or the mouse is turning the globe by hand. */
   const dragRef = useRef<{ pointerId: number; x: number; y: number; moved: number } | null>(null);
@@ -221,6 +277,7 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
   const upgradedRef = useRef(false);
   /** Great-circle points for every leg of the journey, worked out once per set of places. */
   const trailRef = useRef<{ places: GlobePlace[]; legs: Array<Array<[number, number]>> } | null>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
   const hitsRef = useRef<Array<{ index: number; x: number; y: number }>>([]);
 
   useEffect(() => {
@@ -303,10 +360,24 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     if (!target) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cam = camera.current;
+    const now = performance.now();
+    const duration = reduced ? 0 : flightMs(cam.current, target);
     cam.from = cam.current;
     cam.to = target;
-    cam.startedAt = performance.now();
-    cam.duration = reduced ? 0 : TURN_MS;
+    // The spark leaves first and the camera goes after it.
+    cam.startedAt = now + duration * 0.08;
+    cam.duration = duration;
+    const last = landedRef.current;
+    landedRef.current = target;
+    if (reduced) flightRef.current = null;
+    else if (last && last !== target) {
+      flightRef.current = {
+        path: greatCirclePath(last.lng, last.lat, target.lng, target.lat, 96),
+        height: arcHeight(last, target),
+        startedAt: now,
+        duration,
+      };
+    }
     // The loop stops itself once the globe settles, so every new aim has to wake it.
     requestDrawRef.current();
   }, [target, recenterKey]);
@@ -324,13 +395,36 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     const palette = paletteRef.current;
 
     const cam = camera.current;
-    const elapsed = performance.now() - cam.startedAt;
+    const now = performance.now();
+    const elapsed = Math.max(0, now - cam.startedAt);
     const t = cam.duration === 0 ? 1 : Math.min(1, elapsed / cam.duration);
     cam.current = interpolateCentre(cam.from, cam.to, easeInOutCubic(t));
     const centre = cam.current;
 
+    // Where the spark is: `flown` runs 0 to 1 on the way, `burst` 0 to 1 once it has landed.
+    const flight = flightRef.current;
+    const flown = flight ? Math.min(1, (now - flight.startedAt) / flight.duration) : 1;
+    const burst = flight ? Math.max(0, (now - flight.startedAt - flight.duration) / BURST_MS) : 1;
+    if (flight && burst >= 1) flightRef.current = null;
+    if (!glowRef.current) {
+      glowRef.current = {
+        ember: paintGlow("#fff1d6", palette.ember),
+        spark: paintGlow("#ffffff", palette.spark),
+        marker: paintGlow("#ffd2c4", palette.marker),
+      };
+    }
+    const glows = glowRef.current;
+    /** Adds light, as light does: over a dark ocean it glows, over a pale desert it does not smear. */
+    const shine = (sprite: HTMLCanvasElement, x: number, y: number, size: number, alpha: number) => {
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    };
+
     const { width, height, dpr } = size;
-    const layout = layoutFor(width);
+    const layout = layoutFor(width, height);
     const cx = width * layout.focusX;
     const cy = height * layout.focusY;
     const radius = Math.min(width, height) * layout.radiusScale;
@@ -342,7 +436,7 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     // may be on the canvas underneath this one, and stars do not shine through the Earth.
     let stars = starsRef.current;
     if (!stars || stars.width !== width || stars.height !== height) {
-      stars = { canvas: paintStars(width, height, palette.star), width, height };
+      stars = { canvas: paintStars(width, height * (1 + SKY_SLACK), palette.star), width, height };
       starsRef.current = stars;
     }
     ctx.save();
@@ -350,18 +444,30 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     ctx.rect(0, 0, width, height);
     ctx.arc(cx, cy, radius, 0, Math.PI * 2, true);
     ctx.clip();
-    ctx.drawImage(stars.canvas, 0, 0, width, height);
+    // The sky turns with the camera. One turn of the globe is one width of sky, so it meets itself.
+    const skyHeight = height * (1 + SKY_SLACK);
+    const skyX = -((((centre.lng / 360) % 1) + 1) % 1) * width;
+    const skyY = -height * SKY_SLACK * (0.5 - centre.lat / 180);
+    ctx.drawImage(stars.canvas, skyX, skyY, width, skyHeight);
+    ctx.drawImage(stars.canvas, skyX + width, skyY, width, skyHeight);
     ctx.restore();
 
-    // A soft glow just outside the limb, fading to nothing: it separates the globe from the page
-    // without drawing a ring around the photograph.
-    const glow = ctx.createRadialGradient(cx, cy, radius, cx, cy, radius * 1.11);
-    glow.addColorStop(0, palette.halo);
-    glow.addColorStop(1, "transparent");
+    // The air, seen from outside: brightest against the limb on the side the light comes from, and
+    // kept off the disc itself, which may be on the canvas underneath.
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy, radius * 1.11, 0, Math.PI * 2);
+    ctx.rect(0, 0, width, height);
+    ctx.arc(cx, cy, radius - 0.5, 0, Math.PI * 2, true);
+    ctx.clip();
+    const airX = cx - radius * 0.035;
+    const airY = cy - radius * 0.045;
+    const glow = ctx.createRadialGradient(airX, airY, radius * 0.95, airX, airY, radius * 1.16);
+    glow.addColorStop(0, palette.halo);
+    glow.addColorStop(0.42, palette.haloFar);
+    glow.addColorStop(1, "transparent");
     ctx.fillStyle = glow;
-    ctx.fill();
+    ctx.fillRect(cx - radius * 1.3, cy - radius * 1.3, radius * 2.6, radius * 2.6);
+    ctx.restore();
 
     const gl = glRef.current;
     const texture = textureRef.current;
@@ -370,7 +476,7 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
       gl.render({ centre, cx: cx * dpr, cy: cy * dpr, radius: radius * dpr, width: Math.round(width * dpr), height: Math.round(height * dpr) });
     } else if (texture) {
       // Fallback: drawn smaller while it turns and scaled up, full size once it settles.
-      const moving = t < 1 || dragRef.current !== null;
+      const moving = t < 1 || burst < 1 || dragRef.current !== null;
       const n = Math.max(16, Math.round(radius * 2 * (moving ? MOVING_QUALITY : 1)));
       let sphere = sphereRef.current;
       if (!sphere || sphere.size !== n) {
@@ -415,13 +521,13 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
         trailRef.current = trail;
       }
       ctx.strokeStyle = palette.trail;
-      ctx.lineWidth = 1.2;
       ctx.lineCap = "round";
       for (let leg = 0; leg < road; leg++) {
         // Older legs are quieter, so the eye is drawn along the road to where it is standing.
-        const recency = (leg + 1) / road;
+        const warmth = Math.max(0, 1 - (road - 1 - leg) / WARM_LEGS);
         const arriving = leg === road - 1;
-        ctx.globalAlpha = (0.2 + 0.8 * recency) * (arriving ? t : 1);
+        ctx.globalAlpha = (0.1 + 0.9 * warmth) * (arriving ? flown : 1);
+        ctx.lineWidth = 0.8 + 0.8 * warmth;
         ctx.beginPath();
         let started = false;
         for (const [lng, lat] of trail.legs[leg]) {
@@ -443,7 +549,9 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
         return;
       }
       const isActive = index === activeIndex;
-      const colour = isActive ? palette.marker : palette.markerQuiet;
+      // Everything that has happened by now is alight; the rest of the world is waiting (ADR-041).
+      const lit = index <= road;
+      const colour = isActive ? palette.marker : lit ? palette.ember : palette.unlit;
       const uncertainty = PLACE_RADIUS_KM[place.placePrecision];
 
       if (uncertainty !== null) {
@@ -474,8 +582,13 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
         ctx.setLineDash([]);
       }
 
-      const r = isActive ? 5 : index === hovered ? 4 : 2.8;
-      ctx.globalAlpha = isActive ? 1 : 0.45 + 0.35 * Math.max(0, p.depth);
+      // The active place is a small waiting point until the spark reaches it.
+      const landed = isActive ? Math.min(1, Math.max(0, (flown - 0.86) / 0.14)) : 1;
+      const r = isActive ? 2 + 3.2 * landed : index === hovered ? 4.4 : lit ? 2.4 : 1.7;
+      const facing = Math.max(0, p.depth);
+      if (isActive) shine(glows.marker, p.x, p.y, 74 * landed, 0.75 * landed);
+      else if (lit) shine(glows.ember, p.x, p.y, index === hovered ? 46 : 30, 0.35 + 0.5 * facing);
+      ctx.globalAlpha = isActive ? 1 : lit ? 0.6 + 0.4 * facing : 0.25 + 0.4 * facing;
       // Outline first, fill second: this is what makes a pin findable on any terrain.
       ctx.beginPath();
       ctx.arc(p.x, p.y, r + 1.3, 0, Math.PI * 2);
@@ -486,15 +599,14 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
       ctx.fillStyle = colour;
       ctx.fill();
 
-      if (isActive) {
-        // A soft halo and, where no uncertainty ring already says so, a thin circle around it.
-        ctx.globalAlpha = 0.18;
+      if (isActive && landed > 0) {
+        // White-hot in the middle and, where no uncertainty ring already says so, a thin circle around it.
         ctx.beginPath();
-        ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = palette.marker;
+        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff6ec";
         ctx.fill();
         if (uncertainty === null) {
-          ctx.globalAlpha = 0.7;
+          ctx.globalAlpha = 0.7 * landed;
           ctx.beginPath();
           ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
           ctx.strokeStyle = palette.marker;
@@ -521,9 +633,67 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
       onOffCentreChange?.(true);
     }
 
-    // Frames run while the camera is moving or while a hand is on the globe; a settled,
-    // untouched globe costs nothing.
-    if (t < 1 || dragRef.current) frame = requestAnimationFrame(draw);
+    if (flight && flown < 1) {
+      // On its way: a tail that narrows and cools behind a white-hot head, above the ground.
+      const at = (s: number) => {
+        const [lng, lat] = pointOnPath(flight.path, s);
+        return projectRaised(lng, lat, flight.height * Math.sin(Math.PI * s), centre, radius, cx, cy);
+      };
+      const head = easeSpark(flown);
+      ctx.strokeStyle = palette.spark;
+      ctx.lineCap = "round";
+      const steps = 28;
+      let before = at(Math.max(0, head - TAIL));
+      for (let i = 1; i <= steps; i++) {
+        const k = i / steps;
+        const here = at(Math.max(0, head - TAIL * (1 - k)));
+        if (before.visible && here.visible) {
+          ctx.globalAlpha = k * k * 0.9;
+          ctx.lineWidth = 0.4 + 2.8 * k;
+          ctx.beginPath();
+          ctx.moveTo(before.x, before.y);
+          ctx.lineTo(here.x, here.y);
+          ctx.stroke();
+        }
+        before = here;
+      }
+      ctx.globalAlpha = 1;
+      if (before.visible) shine(glows.spark, before.x, before.y, 92, 1);
+    } else if (flight && burst < 1) {
+      // Landed: a ring runs out over the ground and embers fly off it.
+      const [lng, lat] = flight.path[flight.path.length - 1];
+      const p = project(lng, lat, centre, radius, cx, cy);
+      if (p.visible) {
+        const out = 1 - Math.pow(1 - burst, 3);
+        const fade = 1 - burst;
+        shine(glows.spark, p.x, p.y, 150 * (0.5 + 0.5 * out), fade * fade);
+        ctx.strokeStyle = palette.spark;
+        for (const [reach, weight] of [[64, 1.6], [104, 0.7]] as const) {
+          ctx.globalAlpha = fade * 0.7;
+          ctx.lineWidth = weight * fade + 0.2;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 6 + reach * out, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (let i = 0; i < EMBERS; i++) {
+          // The golden angle spreads them evenly without a visible pattern, and without chance.
+          const angle = i * 2.39996;
+          const reach = (34 + ((i * 37) % 58)) * out;
+          const x = p.x + Math.cos(angle) * reach;
+          const y = p.y + Math.sin(angle) * reach + 16 * burst * burst;
+          shine(glows.ember, x, y, 5 + ((i * 13) % 8), fade);
+        }
+      }
+    }
+
+    // Frames run while the camera is moving, the spark is alight or a hand is on the globe; a
+    // settled, untouched globe costs nothing.
+    const moving = t < 1 || flightRef.current !== null || dragRef.current !== null;
+    if (settledRef.current === moving) {
+      settledRef.current = !moving;
+      setSettled(!moving);
+    }
+    if (moving) frame = requestAnimationFrame(draw);
     };
 
     const request = () => {
@@ -549,6 +719,7 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     cam.to = cam.current;
     cam.duration = 0;
     setDragging(true);
+    onGrab?.();
     requestDrawRef.current();
   };
 
@@ -561,7 +732,7 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     drag.y = event.clientY;
     drag.moved += Math.hypot(dx, dy);
 
-    const layout = layoutFor(size.width);
+    const layout = layoutFor(size.width, size.height);
     const scale = dragScale(Math.min(size.width, size.height) * layout.radiusScale);
     const cam = camera.current;
     const next = {
@@ -599,6 +770,10 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
     return best?.index ?? null;
   };
 
+  const layout = layoutFor(size.width, size.height);
+  const hoveredPlace = hovered === null || dragging ? undefined : places[hovered];
+  const beating = settled && active !== undefined && size.width > 0;
+
   return (
     <>
       {/* The sphere, by the graphics card. Under the drawing canvas, which takes the pointer. */}
@@ -619,7 +794,15 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
       onPointerDown={startDrag}
       onPointerMove={(e) => {
         if (dragRef.current) moveDrag(e);
-        else setHovered(nearestPin(e));
+        else {
+          const pin = nearestPin(e);
+          setHovered(pin);
+          const label = labelRef.current;
+          if (pin !== null && label) {
+            const at = hitsRef.current.find((hit) => hit.index === pin);
+            if (at) label.style.transform = `translate(${at.x}px, ${at.y}px)`;
+          }
+        }
       }}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
@@ -630,6 +813,22 @@ export function Globe({ places, activeIndex, trailTo, recenterKey = 0, onSelect,
       // attributes, which start at zero) instead of stretching. Absolute also puts it under the card.
       className={`absolute inset-0 h-full w-full touch-none ${dragging ? "cursor-grabbing" : hovered !== null ? "cursor-pointer" : "cursor-grab"} ${className ?? ""}`}
     />
+      {/* The heartbeat of the place in the middle. An element rather than a drawing, so that it can
+          go on for ever without waking the canvas. */}
+      {beating && !offCentre && (
+        <span
+          aria-hidden
+          className="beacon pointer-events-none absolute -ml-12 -mt-12 size-24 rounded-full border border-[var(--globe-marker)]"
+          style={{ left: size.width * layout.focusX, top: size.height * layout.focusY }}
+        />
+      )}
+      <div ref={labelRef} aria-hidden className="pointer-events-none absolute left-0 top-0 z-10">
+        {hoveredPlace?.title && (
+          <span className="absolute bottom-4 left-0 w-max max-w-[16rem] -translate-x-1/2 rounded-md border border-line bg-raised px-3 py-1.5 font-display text-small leading-snug text-primary shadow-lg backdrop-blur-md">
+            {hoveredPlace.title}
+          </span>
+        )}
+      </div>
     </>
   );
 }

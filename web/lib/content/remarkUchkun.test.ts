@@ -35,4 +35,10 @@ describe("remarkUchkun", () => {
   it("leaves an image that sits inside a sentence", () => {
     expect(render("Here ![it](a.jpg) is.")).not.toContain("data-figure");
   });
+  it("keeps the century of a paragraph that opens with a Turkish ordinal", () => {
+    expect(render("11. yüzyılın başında insanlar *biliyordu*.")).toBe("<p>11. yüzyılın başında insanlar <em>biliyordu</em>.</p>");
+  });
+  it("leaves a real numbered list", () => {
+    expect(render("1. one\n2. two")).toContain("<ol>");
+  });
 });

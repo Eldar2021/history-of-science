@@ -1,5 +1,5 @@
 import { visit } from "unist-util-visit";
-import type { Blockquote, Paragraph, Parent, Root, RootContent } from "mdast";
+import type { Blockquote, List, Paragraph, Parent, Root, RootContent } from "mdast";
 import { parseAlert, youtubeId } from "./markdown";
 
 /**
@@ -10,11 +10,23 @@ import { parseAlert, youtubeId } from "./markdown";
  *   https://youtu.be/xyz     alone in a paragraph, an embedded player
  *   ![alt](src "credit")     alone in a paragraph, a figure with a caption
  *
- * All three are marked on the tree with data attributes; `components/content/Markdown.tsx` turns
+ * And one repair: Turkish writes "11. yüzyılın başında", which Markdown reads as item 11 of a list,
+ * and the reader then saw "1. yüzyılın", a different century. A numbered list of one is not a list.
+ *
+ * The three conventions are marked on the tree with data attributes; `components/content/Markdown.tsx` turns
  * those into the boxes. Nothing here emits HTML, so raw HTML can stay switched off.
  */
 export function remarkUchkun() {
   return (tree: Root) => {
+    visit(tree, "list", (node: List, index: number | undefined, parent: Parent | undefined) => {
+      if (!node.ordered || node.children.length !== 1 || !parent || index === undefined) return;
+      const [first, ...rest] = node.children[0].children;
+      if (first?.type !== "paragraph") return;
+      first.children.unshift({ type: "text", value: `${node.start ?? 1}. ` });
+      parent.children.splice(index, 1, first, ...rest);
+      return index;
+    });
+
     visit(tree, "blockquote", (node: Blockquote) => {
       const first = node.children[0];
       if (first?.type !== "paragraph") return;

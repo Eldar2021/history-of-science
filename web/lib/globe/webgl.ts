@@ -22,7 +22,7 @@ const RAD = Math.PI / 180;
  */
 const LIGHT = [-0.34, 0.44, 0.83] as const;
 /** How much of the night side still shows. Zero would make half the globe pure black. */
-const AMBIENT = 0.34;
+const AMBIENT = 0.31;
 /** The sky seen edge-on: a pale blue that is added, thinly, along the limb. */
 const ATMOSPHERE = [0.42, 0.6, 0.95] as const;
 
@@ -91,8 +91,8 @@ void main() {
   colour += glint * vec3(1.0, 0.96, 0.88);
 
   // A thin sky at the limb, brighter on the day side.
-  float rim = pow(1.0 - cosC, 3.0);
-  colour += u_atmosphere * rim * (0.22 + 0.45 * lambert);
+  float rim = pow(1.0 - cosC, 2.6);
+  colour += u_atmosphere * rim * (0.2 + 0.75 * lambert);
 
   // Fade the last pixel of the limb, or the globe gets a hard jagged edge.
   float alpha = 1.0 - smoothstep(1.0 - u_edge, 1.0, sqrt(rho2));

@@ -1,12 +1,11 @@
 /**
- * Where the globe sits in its stage, shared by the canvas and the card so the two cannot drift.
+ * Where the globe sits in its stage, shared by the canvas and the text beside it so the two cannot
+ * drift. Two shapes: *stacked* (a phone, or a tablet held upright) puts the globe high and the text
+ * under it; *wide* puts the text on the left and the globe on the right, large enough to run off the
+ * screen. The text never covers the place it is talking about.
  *
- * On a phone the globe is smaller and sits high, leaving the lower half to the card: the card
- * would otherwise cover the very place it is pointing at. On a wider screen the place stays in
- * the middle of the screen and the card sits beside it.
+ * `isWide` must say the same thing as the `wide:` variant in app/globals.css.
  */
-export const MOBILE_MAX_WIDTH = 640;
-
 export type GlobeLayout = {
   /** Centre of the sphere, as a fraction of the stage. */
   focusX: number;
@@ -15,8 +14,11 @@ export type GlobeLayout = {
   radiusScale: number;
 };
 
-export const DESKTOP_LAYOUT: GlobeLayout = { focusX: 0.5, focusY: 0.5, radiusScale: 0.42 };
-export const MOBILE_LAYOUT: GlobeLayout = { focusX: 0.5, focusY: 0.3, radiusScale: 0.46 };
+export const WIDE_LAYOUT: GlobeLayout = { focusX: 0.69, focusY: 0.46, radiusScale: 0.47 };
+export const STACKED_LAYOUT: GlobeLayout = { focusX: 0.5, focusY: 0.29, radiusScale: 0.5 };
 
-export const layoutFor = (width: number): GlobeLayout =>
-  width < MOBILE_MAX_WIDTH ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
+export const isWide = (width: number, height: number): boolean =>
+  width >= 1024 || (width >= 640 && width / Math.max(1, height) >= 1.3);
+
+export const layoutFor = (width: number, height: number): GlobeLayout =>
+  isWide(width, height) ? WIDE_LAYOUT : STACKED_LAYOUT;

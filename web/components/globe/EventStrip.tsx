@@ -20,8 +20,8 @@ type Props = {
 
 /** How long the strip waits after the last scroll event before deciding which card the reader chose. */
 const SETTLE_MS = 140;
-/** How long a scroll the strip started itself may still be arriving. */
-const SCROLL_MS = 700;
+/** How near the middle the active card has to come before a scroll of our own counts as arrived. */
+const ARRIVED_PX = 4;
 /** Card width, small and open. Open is wider than half a narrow phone, so a sentence has room. */
 const CARD_WIDTH = { small: "10rem", open: "min(74vw, 17rem)" };
 
@@ -41,8 +41,12 @@ export function EventStrip({ events, index, locale, onSelect, offCentre, onRecen
   const t = useTranslations("home");
   const listRef = useRef<HTMLOListElement>(null);
   const itemsRef = useRef<Array<HTMLLIElement | null>>([]);
-  /** Until this moment, movement is the strip centring a card, not the reader choosing one. */
-  const settlesAt = useRef(0);
+  /**
+   * True while the strip is centring a card itself, which is not the reader choosing one. It ends
+   * when the card arrives or a hand touches the strip, never after a fixed time: a scroll across a
+   * hundred cards on a slow phone outlasts any guess, and a card passing by would be selected.
+   */
+  const aiming = useRef(false);
   const timer = useRef<number | undefined>(undefined);
 
   // Bring the active card to the middle whenever it changes - including when the change came from
@@ -51,7 +55,7 @@ export function EventStrip({ events, index, locale, onSelect, offCentre, onRecen
     const item = itemsRef.current[index];
     if (!item) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    settlesAt.current = performance.now() + (reduced ? SETTLE_MS : SCROLL_MS);
+    aiming.current = true;
     item.scrollIntoView({ inline: "center", block: "nearest", behavior: reduced ? "auto" : "smooth" });
   }, [index]);
 
@@ -60,10 +64,14 @@ export function EventStrip({ events, index, locale, onSelect, offCentre, onRecen
   const onScroll = () => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (performance.now() < settlesAt.current) return;
       const list = listRef.current;
       if (!list) return;
       const middle = list.scrollLeft + list.clientWidth / 2;
+      if (aiming.current) {
+        const item = itemsRef.current[index];
+        if (item && Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle) <= ARRIVED_PX) aiming.current = false;
+        return;
+      }
       let best = index;
       let bestDistance = Infinity;
       itemsRef.current.forEach((item, i) => {
@@ -116,8 +124,10 @@ export function EventStrip({ events, index, locale, onSelect, offCentre, onRecen
       <ol
         ref={listRef}
         onScroll={onScroll}
+        onWheel={() => { aiming.current = false; }}
+        onTouchStart={() => { aiming.current = false; }}
         aria-label={t("strip")}
-        className="relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-4 pt-1 transition-[padding] duration-(--duration-strip) ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="strip-fade relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-4 pt-1 transition-[padding] duration-(--duration-strip) ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         // The padding is what lets the first and last card reach the middle, so it is derived from
         // the card width rather than guessed alongside it.
         style={{
@@ -141,14 +151,15 @@ export function EventStrip({ events, index, locale, onSelect, offCentre, onRecen
                 // Keyboard focus should carry the globe along; a mouse press must not, or the
                 // click that follows would find the card already active and open the story instead.
                 onFocus={(focused) => { if (focused.currentTarget.matches(":focus-visible")) onSelect(i); }}
-                className={`flex w-[var(--card-w)] flex-col overflow-hidden rounded-lg border px-3 py-2 backdrop-blur-md transition-[width,height,color,background-color,border-color,opacity] duration-(--duration-strip) ease-out ${
+                className={`relative flex w-[var(--card-w)] flex-col overflow-hidden rounded-lg border px-3 py-2 backdrop-blur-md transition-[width,height,color,background-color,border-color,opacity] duration-(--duration-strip) ease-out ${
                   expanded ? "h-[9.5rem]" : "h-[5.25rem]"
                 } ${
                   active
-                    ? "border-accent/60 bg-elevated text-primary"
-                    : "border-line bg-elevated/45 text-secondary opacity-60 hover:border-accent/40 hover:opacity-100"
+                    ? "border-era/60 bg-raised text-primary shadow-[0_0_30px_-6px_var(--era-hue)]"
+                    : `border-line bg-elevated text-secondary hover:border-era/50 hover:opacity-100 ${i < index ? "opacity-75" : "opacity-50"}`
                 }`}
               >
+                {active && <span aria-hidden className="absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-spark to-transparent" />}
                 <span className="flex items-baseline justify-between gap-2">
                   {/* "around" rides beside the number in small type rather than being dropped:
                       a card the reader scans is exactly where an invented certainty would do harm. */}

@@ -31,7 +31,7 @@ const LIGHT = (() => {
 })();
 
 /** How much of the far side still shows. Zero would make half the globe pure black. */
-const AMBIENT = 0.34;
+const AMBIENT = 0.31;
 
 /**
  * Draw the sphere into `out`, a square RGBA buffer of `size` x `size` pixels. The globe fills it

@@ -119,3 +119,15 @@ test("the panel remembers how wide the reader made it", async ({ page }) => {
   await page.getByRole("link", { name: /Read the story/ }).click();
   expect((await page.getByRole("dialog").boundingBox())?.width).toBe(780);
 });
+
+test("the journey walks on by itself, and stops the moment the reader takes over", async ({ page }) => {
+  await page.goto("/en?event=euclid-elements");
+  await expect(page.locator(`${card} h2`)).toHaveText("Euclid writes the Elements");
+  await page.getByRole("button", { name: "Start the journey" }).click();
+  // It leaves at once, and then moves on without being asked.
+  await expect(page.locator(progress)).toHaveText(/^3 of /);
+  await expect(page.locator(progress)).toHaveText(/^4 of /, { timeout: 15_000 });
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator(progress)).toHaveText(/^3 of /);
+  await expect(page.getByRole("button", { name: "Start the journey" })).toBeVisible();
+});

@@ -28,11 +28,11 @@ web/
 │   ├── api/auth/callback/ # turns the password-recovery code into a session (outside the proxy)
 │   ├── sitemap.ts · robots.ts · global-error.tsx
 │   └── globals.css        # design tokens, the only source
-├── components/            # globe/ (Globe, GlobeHome, EventStrip, TimeRibbon), event/, admin/, Site*
+├── components/            # globe/ (Globe, GlobeHome, RollingYear, EventStrip, TimeRibbon), event/, admin/, Site*
 ├── lib/
 │   ├── supabase/          # env (single gate), server, anon (no cookies), session, types (generated)
 │   ├── i18n/              # formatYear, formatPlace: the single sources of truth
-│   ├── globe/             # projection, sphere (CPU fallback), webgl, strip, layout, events; pure, Vitest
+│   ├── globe/             # projection, journey (the spark), sphere (CPU fallback), webgl, strip, layout, events; pure, Vitest
 │   ├── timeline/xScale.ts # time scale; the strip and, later, the Explore canvas
 │   ├── media.ts           # picture addresses; Commons images are always requested resized
 │   ├── panelWidth.ts      # desktop width of the event panel: limits and clamping (pure)
@@ -140,7 +140,8 @@ while turning). The geometry is in `projection.ts`, pure and testable.
 
 The texture is NASA Blue Marble NG with bathymetry: `earth-2048.jpg` (262 KB) for the first paint; `earth-4096.jpg`
 (907 KB) is loaded behind it and takes over only if the globe is wider than 1024 device pixels, `saveData` is off and
-`deviceMemory ≥ 4`. Animation frames run only while the camera moves or the globe is turned by hand. Selection follows
+`deviceMemory ≥ 4`. Animation frames run only while the camera moves, the spark is alight (`journey.ts`, ADR-041) or the globe is
+turned by hand; the idle heartbeat is a CSS element. Selection follows
 `scroll-snap` settling, not scrolling itself: asking for the camera on every scroll frame chokes a phone.
 
 ## Event body: Markdown (ADR-033)
@@ -234,4 +235,6 @@ Metadata, sitemap, robots, OG and the error-report mailto all read it.
 - Puppeteer/Playwright: `click` scrolls into view, so in a scroll-position test click with `evaluate`. The Next route
   announcer carries `role=alert` → `main [role=alert]`. "Sign out" in the header matches `button[type=submit]` →
   `main form`.
+- `base` is a colour token here, so Tailwind's `text-base` also sets the text colour to the background. Write `text-[1rem]`.
+- The CSS minifier turns `rgba()` tokens into hex; never edit a colour read with `getPropertyValue` as a string.
 - WebGL `dispose()` deliberately does not drop the context: React StrictMode's second mount would get a dead one.

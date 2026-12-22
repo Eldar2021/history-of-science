@@ -53,7 +53,7 @@ whole rendering model, so it was postponed to the Phase C performance pass; if w
 **2026-09-04 · Accepted** (combines the old 024, 026, 027, 028, 030 and 032)
 
 - **Decision**: The home page is a full-screen sky: a globe wearing a photograph of the Earth, with a true-to-scale
-  timeline strip at its foot. The event's place is **always in the centre**; there is no intro animation; every event is
+  timeline strip at its foot. The event's place is **always in the centre of the globe**; there is no intro animation; every event is
   deep-linkable (`?event=slug`). There is no `/timeline`; it redirects to the home page. Uncertainty is carried by a
   **dashed line**, not by colour. The honesty band sits behind a "!" badge on the home page and is a paragraph elsewhere.
 - **Rationale**: The site answered "when", but the most striking story in the history of science is geographic
@@ -156,6 +156,23 @@ palette is in `git log`, one commit away.
   `GITHUB_TOKEN`. All 100 events are done, so it runs by hand since 2026-12-21. A Kyrgyz reader (S13) is still needed.
 
 ---
+
+## ADR-041: The spark: the home page shows knowledge travelling
+
+**2026-12-22 · Accepted** (extends ADR-024; the look of ADR-029 changes, its single dark theme does not)
+
+- **Decision**: The site is named after a spark, so the spark is what moves. A step in time sends it along the great circle
+  from the last discovery to this one; it lands in a ring of embers. Places whose discovery has already happened glow amber and
+  the rest wait as dim points, so walking forward lights up the world. Only the active place is crimson. The year counts its way
+  there. Each era has its own hue (`--era-*`) that tints the sky, the year and the event page. "Start the journey" walks the timeline
+  by itself, 7 seconds an event, until the reader touches anything.
+- The home page has two shapes, `stacked` and `wide` (`lib/globe/layout.ts` = the `wide:` variant): the text stands beside or
+  below the globe, never on the place it is about. The brown base became near-black, to belong to the home page.
+- **Limits** (principle 6): no animation library. The canvases draw only while something is under way; everything that moves by
+  itself animates transform and opacity in CSS. Scroll effects are CSS scroll timelines, absent where unsupported. Reduced motion
+  removes all of it. No first-load animation, so the text is there at first paint.
+- **Signals to go back**: a mobile Lighthouse performance score below the 83-92 measured in 2026-09, or beta readers calling the
+  movement tiring.
 
 ## Template
 
