@@ -24,3 +24,8 @@ again and republish.
 ## Translations
 
 Consistent with the English; the caveats in the quotations are carried over well.
+
+## Corrected in the repository — 2026-12-22
+
+All four languages. The McGill years were not added. The 1908 electrical counter existed but was unreliable for this work.
+https://en.wikipedia.org/wiki/Rutherford_scattering_experiments

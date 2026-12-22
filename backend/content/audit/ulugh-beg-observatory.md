@@ -35,3 +35,10 @@ again and republish.
 
 - ky spelling mistakes: "Тихо Браненин", "Кази-задениндин".
 - ru has "ал-Каши" in the body and "Аль-Каши" in the person record.
+
+## Corrected in the repository — 2026-12-22
+
+All four languages. On the end of the observatory the sources conflict: Wikipedia says it was destroyed in 1449, while
+Babur describes it as three storeys high about fifty years later. The text now gives both.
+https://en.wikipedia.org/wiki/Ulugh_Beg_Observatory · https://www.gutenberg.org/ebooks/44608 (Baburnama)
+Left as they were: the sine of 1° ("eleven" places is a safe understatement) and "ал-Каши" / "Аль-Каши" in Russian.
