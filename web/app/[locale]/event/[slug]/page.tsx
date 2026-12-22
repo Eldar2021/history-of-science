@@ -9,6 +9,7 @@ import { absolute, alternates } from "@/lib/site";
 import { createAnonClient } from "@/lib/supabase/anon";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HonestyBand } from "@/components/HonestyBand";
+import { Sky } from "@/components/Sky";
 import { EventDetail } from "@/components/event/EventDetail";
 
 export const revalidate = 300;
@@ -49,8 +50,16 @@ export default async function EventPage({ params }: Props) {
       {/* The bar said "Timeline" here, back when that was a page to go to. It is the home page
           now, and the wordmark already leads there (ADR-024). */}
       <SiteHeader />
-      <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-8">
-        <EventDetail event={event} locale={locale} headingLevel="h1" />
+      <main
+        id="main"
+        className="relative w-full flex-1 pb-20"
+        style={event.era ? ({ "--era-hue": `var(--era-${event.era.slug})` } as React.CSSProperties) : undefined}
+      >
+        <div aria-hidden className="read-progress read-progress-page fixed inset-x-0 top-0 z-20" />
+        <div aria-hidden className="event-aura absolute inset-x-0 top-0 h-[34rem]"><Sky /></div>
+        <div className="relative mx-auto max-w-[43rem] px-5 pt-12 sm:pt-20">
+          <EventDetail event={event} locale={locale} headingLevel="h1" />
+        </div>
       </main>
       <HonestyBand event={{ slug: event.slug, year: event.year, precision: event.precision, title: event.title }} />
     </>

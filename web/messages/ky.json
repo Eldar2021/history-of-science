@@ -27,7 +27,10 @@
     "recenter": "Жерге кайтуу",
     "strip": "Бардык окуялар, эскиден жаңыга",
     "expand": "Карточкаларды чоңойтуу",
-    "collapse": "Карточкаларды кичирейтүү"
+    "collapse": "Карточкаларды кичирейтүү",
+    "readStory": "Окуяны оку",
+    "play": "Саякатты баштоо",
+    "pause": "Токтотуу"
   },
   "about": {
     "title": "Учкун жөнүндө",
@@ -61,7 +64,8 @@
     "unknownYear": "?",
     "showOnGlobe": "Глобустан көрсөтүү",
     "notTranslated": "Азырынча {locale} тилинде жок",
-    "machineTranslated": "Автоматтык котормо"
+    "machineTranslated": "Автоматтык котормо",
+    "thisEvent": "бул окуя"
   },
   "content": {
     "alert": {

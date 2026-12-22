@@ -27,7 +27,10 @@
     "recenter": "Вернуться к месту",
     "strip": "Все события, от древних к новым",
     "expand": "Увеличить карточки",
-    "collapse": "Уменьшить карточки"
+    "collapse": "Уменьшить карточки",
+    "readStory": "Читать историю",
+    "play": "Начать путешествие",
+    "pause": "Пауза"
   },
   "about": {
     "title": "Об Учкуне",
@@ -61,7 +64,8 @@
     "unknownYear": "?",
     "showOnGlobe": "Показать на глобусе",
     "notTranslated": "Пока нет на языке: {locale}",
-    "machineTranslated": "Автоперевод"
+    "machineTranslated": "Автоперевод",
+    "thisEvent": "это событие"
   },
   "content": {
     "alert": {

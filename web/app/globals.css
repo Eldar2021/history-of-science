@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* The home page's two shapes. Must say the same thing as isWide() in lib/globe/layout.ts. */
+@custom-variant wide (@media ((min-width: 1024px) or ((min-width: 640px) and (min-aspect-ratio: 13/10))));
+
+/* A phone on its side: only the year, the title and the way in fit beside the globe. */
+@custom-variant short (@media (max-height: 560px));
+
+/* Registered so that it can be animated: the sky changes colour as the reader moves through time. */
+@property --era-hue {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e0a45c;
+}
+
 /*
   Uchkun design tokens. This file is the source of truth (ADR-029).
   (Claude Design "Foundation" concept, 2026-09-03, on the Organic base ramps).
@@ -12,16 +25,16 @@
 
 :root {
   color-scheme: dark;
-  --bg-base: #2e2b25;
-  --bg-elevated: #3b372f;
-  --bg-raised: #474238;
+  --bg-base: #0c0e15;
+  --bg-elevated: #161a24;
+  --bg-raised: #212735;
   --text-primary: #f9f4ed;
   --text-secondary: #dcd3c4;
   --text-muted: #c0b6a5;
   --accent: #f6a06b;
   --accent-hover: #ffc6a5;
   --accent-text: #f6a06b;
-  --accent-ink: #2e2b25;
+  --accent-ink: #1d130c;
   --sage: #aebf92;
   --line: rgba(249, 244, 237, 0.16);
   --glow: 0 0 14px #f6a06b;
@@ -44,9 +57,15 @@
   --globe-halo: rgba(174, 191, 146, 0.10);
   --globe-trail: rgba(246, 160, 107, 0.35);
 
-  /* Eras have no hue of their own in the concept; labels are sage. eras.color in the DB names these tokens. */
-  --era-ancient: var(--sage); --era-golden: var(--sage); --era-revolution: var(--sage); --era-enlightenment: var(--sage);
-  --era-industrial: var(--sage); --era-modern: var(--sage); --era-information: var(--sage); --era-today: var(--sage);
+  /*
+    Every era has the light people worked by (ADR-041): oil lamp, turquoise tile, copper, candle,
+    furnace, then the cold glow of the twentieth century. It tints the sky, the era's name and its
+    stretch of the time axis; it never carries information on its own. eras.color in the DB names
+    these tokens; the code looks them up by slug, hence the golden-age alias.
+  */
+  --era-ancient: #e0a45c; --era-golden: #62c9b4; --era-golden-age: var(--era-golden); --era-revolution: #ec8a62;
+  --era-enlightenment: #f0d080; --era-industrial: #ea7d6c; --era-modern: #98a6f5; --era-information: #64bdf2; --era-today: #bd97f7;
+  --spark: #ffd9a0;
   /* Motion (tokens.json > transitionDuration / transitionTimingFunction) */
   --duration-fall: 1500ms;
   --duration-event-fade: 400ms;
@@ -68,7 +87,8 @@
   --line: rgba(249, 244, 237, 0.16);
   --globe-space: #010206;
   --globe-star: rgba(255, 253, 245, 0.85);
-  --globe-halo: rgba(150, 180, 220, 0.10);
+  --globe-halo: rgba(112, 162, 255, 0.42);
+  --globe-halo-far: rgba(112, 162, 255, 0.1);
   /*
     Markers are crimson, not the site accent. The accent is a warm orange and the Earth is full of
     warm orange: the Sahara, Arabia, the Australian interior. A pin has to be found on any terrain,
@@ -78,7 +98,10 @@
   --globe-marker-quiet: #d8483f;
   --globe-marker-outline: rgba(0, 0, 0, 0.6);
   /* The road travelled: warm, thin, and always quieter than a marker. */
-  --globe-trail: rgba(255, 176, 150, 0.55);
+  --globe-trail: rgba(255, 190, 130, 0.75);
+  /* A place whose discovery has already happened, and one still waiting for its time. */
+  --globe-ember: #ffb765;
+  --globe-unlit: rgba(214, 224, 245, 0.75);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,6 +128,8 @@
   --color-accent-text: var(--accent-text);
   --color-accent-ink: var(--accent-ink);
   --color-sage: var(--sage);
+  --color-era: var(--era-hue);
+  --color-spark: var(--spark);
   --color-line: var(--line);
   --color-discipline-mathematics: var(--discipline-mathematics);
   --color-discipline-physics: var(--discipline-physics);
@@ -233,5 +258,125 @@
 
 @keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes panel-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes veil-in { from { opacity: 0; } }
+.animate-veil-in { animation: veil-in var(--duration-event-fade) ease; }
 .animate-sheet-in { animation: sheet-in var(--duration-event-fade) var(--ease-fall); }
 .animate-panel-in { animation: panel-in var(--duration-event-fade) var(--ease-fall); }
+
+/* ---------------------------------------------------------------------------------------------
+   Light (ADR-041). Everything that moves by itself animates only transform and opacity, so an idle
+   page costs the compositor and nothing else; the canvases stay still until the reader moves.
+   ------------------------------------------------------------------------------------------- */
+
+.era-light { transition: --era-hue 1400ms ease; }
+
+/* The colour of the age, as a nebula behind the Earth. */
+.era-sky {
+  background:
+    radial-gradient(60% 70% at 8% 38%, color-mix(in srgb, var(--era-hue) 20%, transparent), transparent 72%),
+    radial-gradient(45% 55% at 96% 88%, color-mix(in srgb, var(--era-hue) 13%, transparent), transparent 75%);
+}
+
+@keyframes twinkle { 0%, 100% { opacity: 0.12; transform: scale(0.7); } 50% { opacity: 0.95; transform: scale(1.15); } }
+.twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 6px 1px rgba(255, 240, 210, 0.55);
+  opacity: 0.4;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+/* New text arrives in order: when, what, why. --i is its place in the queue. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 640ms var(--ease-fall) both; animation-delay: calc(var(--i, 0) * 80ms + 160ms); }
+
+/* The heartbeat of the place we are looking at. */
+@keyframes beacon { 0% { transform: scale(0.25); opacity: 0.9; } 80%, 100% { transform: scale(1); opacity: 0; } }
+.beacon { animation: beacon 3.2s cubic-bezier(0.1, 0.6, 0.3, 1) infinite; }
+
+/* The year, lit from below by its own age. */
+.year-light {
+  text-shadow: none;
+  background: linear-gradient(178deg, #fffaf2 38%, color-mix(in srgb, var(--era-hue) 80%, white) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 34px color-mix(in srgb, var(--era-hue) 32%, transparent));
+}
+
+.hero-shadow { text-shadow: 0 1px 14px rgba(1, 2, 6, 0.9), 0 0 3px rgba(1, 2, 6, 0.7); }
+
+/* The seconds until the journey moves on by itself. */
+@keyframes countdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.countdown { transform-origin: left; animation: countdown linear both; }
+
+.strip-fade { mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+
+/* ---- The event page ---- */
+
+.event-aura {
+  background:
+    radial-gradient(70% 100% at 50% 0%, color-mix(in srgb, var(--era-hue) 24%, transparent), transparent 75%);
+}
+
+/* The body is long reading on a dark ground: larger and looser, with headings to rest at. */
+.story { font-size: 1.0625rem; line-height: 1.72; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.story > :is(h2, h3) { font-size: 1.5rem; line-height: 1.25; padding-top: 1.25rem; }
+
+/* "If you were there": a small lamp in a dark room. */
+.lantern { background: radial-gradient(90% 130% at 0% 0%, color-mix(in srgb, var(--spark) 13%, transparent), transparent 70%); }
+
+/* A chain of discoveries: a lit thread, a spark at every knot. */
+.thread { position: relative; padding-left: 1.75rem; }
+.thread::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--era-hue) 15%, transparent), var(--era-hue) 50%, color-mix(in srgb, var(--era-hue) 15%, transparent));
+}
+.knot { position: relative; }
+.knot::before {
+  content: "";
+  position: absolute;
+  left: -1.6rem;
+  top: 1.2rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--bg-base);
+  border: 1px solid var(--era-hue);
+  transition: background-color 200ms, box-shadow 200ms;
+}
+.knot:hover::before, .knot:focus-within::before, .knot-lit::before { background: var(--spark); box-shadow: 0 0 12px 2px var(--era-hue); }
+
+/* Scroll-driven, so there is no script: where it is unsupported the page is simply already there. */
+.read-progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .read-progress {
+      display: block;
+      height: 2px;
+      transform-origin: left;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--era-hue) 40%, transparent), var(--era-hue) 70%, var(--spark));
+      animation: read linear both;
+      animation-timeline: scroll(nearest);
+    }
+    .read-progress-page { animation-timeline: scroll(root); }
+    @media screen {
+      .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era-light { transition: none; }
+  .twinkle, .rise, .beacon { animation: none; }
+  .beacon { transform: scale(0.6); opacity: 0.5; }
+}

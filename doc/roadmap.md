@@ -59,12 +59,11 @@ As the list is finished, this can only run if the list is extended (`extension-q
 ## Phase C — reading, discovery, SEO, beta
 
 The primary reader scrolls on a phone for 20 minutes in the evening. Today they have nowhere to go after finishing an event,
-and they read 1,000-2,700 words at 15 px. The first half of Phase C solves this.
+and they read 1,000-2,700 words. The first half of Phase C solves this.
 
 - [ ] **Let the end of an event lead somewhere**: previous/next in time and "continue the chain" under every event. On
       2026-09-24, 12 of 37 events had an empty "Builds on" list and 4 had no links at all.
-- [ ] **Reading comfort**: body 17 px / line height ~1.7, lines of ~65ch, reading time under the summary, `hyphens: auto` (`lang`
-      is already right). The dark-theme decision (ADR-029) does not change; ask about fatigue in the beta.
+- [ ] **Reading comfort**: reading time under the summary; ask about dark-theme fatigue (ADR-029) in the beta.
 - [ ] **Explain the machine-translation badge**: link it to a short explanation and to the English original; add "drafts are
       written by AI and approved by a human" to the honesty text. The English page never says so today; principle 4 requires it.
 - [ ] `/era/{slug}`, `/discipline/{slug}`; make `/about` a real page (today it is a popup without a URL, so it can be neither

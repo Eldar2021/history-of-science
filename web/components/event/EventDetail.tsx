@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n/formatYear";
 import { formatYear, formatYearRangeParts } from "@/lib/i18n/formatYear";
 import { parseInline } from "@/lib/content/markdown";
 import { imageProps, opensWithImage } from "@/lib/media";
+import { SparkMark } from "@/components/Sky";
 import { Markdown } from "@/components/content/Markdown";
 import type { EventDetail as Detail, LinkedEvent } from "@/lib/queries/types";
 
@@ -30,15 +31,15 @@ function Inline({ text }: { text: string }) {
 
 function LinkedList({ items, locale }: { items: LinkedEvent[]; locale: Locale }) {
   return (
-    <ul className="mt-2 space-y-2">
+    <ul className="mt-3 space-y-2">
       {items.map((l) => (
-        <li key={l.slug} className="rounded-md bg-elevated px-3 py-2">
+        <li key={l.slug} className="knot">
           {/* replace: hopping between linked events keeps the panel one history entry deep, so Back/Esc closes it. */}
-          <Link href={`/event/${l.slug}`} replace className="group flex items-baseline gap-3">
-            <span className="shrink-0 font-display text-small tabular text-muted">{formatYear(l.year, "exact", locale)}</span>
-            <span className="text-body text-primary underline-offset-4 group-hover:underline">{l.title}</span>
+          <Link href={`/event/${l.slug}`} replace className="group block rounded-md border border-line bg-elevated px-4 py-3 transition hover:border-era/60 hover:bg-raised">
+            <span className="block font-display text-small tabular text-era">{formatYear(l.year, "exact", locale)}</span>
+            <span className="mt-0.5 block font-display text-title text-primary">{l.title}</span>
+            {l.note && <span className="mt-1 block text-small text-secondary">{l.note}</span>}
           </Link>
-          {l.note && <p className="mt-0.5 text-small text-secondary">{l.note}</p>}
         </li>
       ))}
     </ul>
@@ -54,18 +55,20 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
   const year = formatYearRangeParts(event.year, event.year_end, event.precision, locale);
 
   return (
-    <article className="text-primary">
+    <article className="text-primary" style={event.era ? ({ "--era-hue": `var(--era-${event.era.slug})` } as React.CSSProperties) : undefined}>
       <header>
-        {event.era && <p className="font-display text-small text-sage">{event.era.name}</p>}
-        <time title={year.eraNote ?? undefined} className="mt-1 block font-display text-year-landmark tabular">
-          {year.qualifier && <span className="block font-sans text-small font-normal text-muted">{year.qualifier}</span>}
-          {year.value}
+        {event.era && <p className="flex items-center gap-2.5 font-display text-small text-era"><span aria-hidden className="h-px w-8 bg-current opacity-70" />{event.era.name}</p>}
+        <time title={year.eraNote ?? undefined} className="mt-3 block font-display tabular">
+          {year.qualifier && <span className="block text-body italic text-muted">{year.qualifier}</span>}
+          <span className={`year-light block leading-[1.1] tracking-tight ${
+            headingLevel === "h2" || year.value.length > 9 ? "text-[clamp(2.5rem,9vw,3.5rem)]" : "text-[clamp(3.5rem,15vw,7rem)]"
+          }`}>{year.value}</span>
         </time>
-        <Heading id={headingId} className="mt-3 font-display text-2xl leading-tight">{event.title}</Heading>
-        <p className="mt-3 text-lg leading-snug text-secondary">{event.summary}</p>
+        <Heading id={headingId} className={`mt-3 text-balance font-display leading-tight ${headingLevel === "h1" ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{event.title}</Heading>
+        <p className="mt-4 text-lg leading-relaxed text-secondary">{event.summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
           {event.disciplines.map((d) => (
-            <span key={d.slug} className="inline-flex items-center gap-1.5 rounded-pill bg-elevated px-2.5 py-1 text-label uppercase tracking-wider text-secondary">
+            <span key={d.slug} className="inline-flex items-center gap-1.5 rounded-pill bg-raised px-2.5 py-1 text-label uppercase tracking-wider text-secondary">
               <span aria-hidden className="h-[7px] w-[7px] rounded-full" style={{ background: `var(--discipline-${d.slug})` }} />
               {d.name}
             </span>
@@ -103,36 +106,45 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
         </figure>
       )}
 
-      {event.body && <Markdown source={event.body} headingLevel={Sub} className="mt-6 space-y-3 text-body text-primary" />}
+      {event.body && <Markdown source={event.body} headingLevel={Sub} className="story mt-8 space-y-4 text-primary" />}
 
       {event.why_it_matters && (
-        <section className="mt-6 rounded-lg bg-elevated px-4 py-3">
-          <Sub className="text-label uppercase tracking-wider text-accent-text">{t("whyItMatters")}</Sub>
-          <p className="mt-1.5 text-body"><Inline text={event.why_it_matters} /></p>
+        <section className="reveal mt-10 rounded-lg border border-era/30 bg-[color-mix(in_srgb,var(--era-hue)_9%,var(--bg-elevated))] px-5 py-5 sm:px-6">
+          <Sub className="text-label uppercase tracking-wider text-era">{t("whyItMatters")}</Sub>
+          <p className="mt-2 text-[1.0625rem] leading-relaxed"><Inline text={event.why_it_matters} /></p>
         </section>
       )}
       {event.if_you_were_there && (
-        <section className="mt-3 rounded-lg border border-line px-4 py-3">
-          <Sub className="text-label uppercase tracking-wider text-sage">{t("ifYouWereThere")}</Sub>
-          <p className="mt-1.5 text-body italic text-secondary"><Inline text={event.if_you_were_there} /></p>
+        <section className="reveal lantern mt-4 rounded-lg border border-line px-5 py-5 sm:px-6">
+          <Sub className="text-label uppercase tracking-wider text-spark">{t("ifYouWereThere")}</Sub>
+          <p className="mt-2 font-display text-lg italic leading-relaxed text-secondary"><Inline text={event.if_you_were_there} /></p>
         </section>
       )}
 
-      {event.builds_on.length > 0 && (
-        <section className="mt-6">
-          <Sub className="text-label uppercase tracking-wider text-muted">{t("buildsOn")}</Sub>
-          <LinkedList items={event.builds_on} locale={locale} />
-        </section>
-      )}
-      {event.enabled.length > 0 && (
-        <section className="mt-5">
-          <Sub className="text-label uppercase tracking-wider text-muted">{t("enabled")}</Sub>
-          <LinkedList items={event.enabled} locale={locale} />
-        </section>
+      {/* The chain as a thread: what this stood on, this, and what then stood on it. */}
+      {(event.builds_on.length > 0 || event.enabled.length > 0) && (
+        <div className="thread mt-12 space-y-6">
+          {event.builds_on.length > 0 && (
+            <section className="reveal">
+              <Sub className="text-label uppercase tracking-wider text-muted">{t("buildsOn")}</Sub>
+              <LinkedList items={event.builds_on} locale={locale} />
+            </section>
+          )}
+          <p className="knot knot-lit py-2.5 font-display text-title text-primary">
+            <span className="mr-2 text-small text-era">{t("thisEvent")}</span>
+            {event.title}
+          </p>
+          {event.enabled.length > 0 && (
+            <section className="reveal">
+              <Sub className="text-label uppercase tracking-wider text-muted">{t("enabled")}</Sub>
+              <LinkedList items={event.enabled} locale={locale} />
+            </section>
+          )}
+        </div>
       )}
 
       {event.people.length > 0 && (
-        <section className="mt-6">
+        <section className="reveal mt-10">
           <Sub className="text-label uppercase tracking-wider text-muted">{t("people")}</Sub>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-body">
             {event.people.map((p) => (
@@ -150,7 +162,7 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
       )}
 
       {event.sources.length > 0 && (
-        <section className="mt-6">
+        <section className="reveal mt-10">
           <Sub className="text-label uppercase tracking-wider text-muted">{t("sources")}</Sub>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-small text-secondary">
             {event.sources.map((s, i) => (
@@ -163,7 +175,8 @@ export async function EventDetail({ event, locale, headingLevel = "h1", headingI
       )}
 
       <p className="mt-8">
-        <Link href={`/?event=${event.slug}`} className="text-small text-accent-text underline-offset-4 hover:underline">
+        <Link href={`/?event=${event.slug}`} className="inline-flex h-10 items-center gap-2 rounded-pill border border-line px-5 text-sm text-primary transition hover:border-era hover:text-spark">
+          <SparkMark className="size-3 text-era" />
           {t("showOnGlobe")}
         </Link>
       </p>
